@@ -1,6 +1,6 @@
 name: dart_tiledmap
 description: A pure Dart TiledMap library. Parse your TMX files into useful representations.
-homepage: https://github.com/flame-engine/tiled.dart
+homepage: https://github.com/signmotion/dart_tiledmap.git
 
 # Format:
 #   version: major.minor.patch
