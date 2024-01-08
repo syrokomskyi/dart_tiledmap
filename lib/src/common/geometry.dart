@@ -7,7 +7,6 @@ part of tiled;
 // ignore_for_file: avoid_equals_and_hash_code_on_mutable_classes
 // ignore_for_file: comment_references
 // ignore_for_file: lines_longer_than_80_chars
-// ignore_for_file: prefer_constructors_over_static_methods
 
 /// Base class for [Size] and [Offset], which are both ways to describe
 /// a distance as a two-dimensional axis-aligned vector.
@@ -614,8 +613,10 @@ class Size extends OffsetBase {
       if (a == null) {
         return b * t;
       } else {
-        return Size(_lerpDouble(a.width, b.width, t),
-            _lerpDouble(a.height, b.height, t));
+        return Size(
+          _lerpDouble(a.width, b.width, t),
+          _lerpDouble(a.height, b.height, t),
+        );
       }
     }
   }
@@ -689,15 +690,6 @@ class Rect {
           max(a.dx, b.dx),
           max(a.dy, b.dy),
         );
-
-  Float32List _getValue32() {
-    final result = Float32List(4);
-    result[0] = left;
-    result[1] = top;
-    result[2] = right;
-    result[3] = bottom;
-    return result;
-  }
 
   /// The offset of the left edge of this rectangle from the x axis.
   final double left;
