@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:tiled/tiled.dart';
+import 'package:dart_tiledmap/dart_tiledmap.dart';
+import 'package:test/test.dart';
 
 void main() {
   late TiledMap mapIso;
