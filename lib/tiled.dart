@@ -2,9 +2,8 @@ library tiled;
 
 import 'dart:collection';
 import 'dart:convert';
-import 'dart:math' show Rectangle;
+import 'dart:math' show pow, Rectangle;
 import 'dart:typed_data';
-import 'dart:ui';
 
 import 'package:archive/archive.dart';
 import 'package:collection/collection.dart';
@@ -12,6 +11,7 @@ import 'package:meta/meta.dart';
 import 'package:xml/xml.dart';
 
 part 'src/chunk.dart';
+part 'src/common/color.dart';
 part 'src/common/enums.dart';
 part 'src/common/flips.dart';
 part 'src/common/frame.dart';
