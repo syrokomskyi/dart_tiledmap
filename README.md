@@ -1,15 +1,18 @@
-# Tiled Dart
+# Dart TiledMap
 
-[![Pub](https://img.shields.io/pub/v/tiled.svg?style=popout)](https://pub.dartlang.org/packages/tiled) ![cicd](https://github.com/flame-engine/tiled.dart/workflows/cicd/badge.svg?branch=main&event=push) [![Discord](https://img.shields.io/discord/509714518008528896.svg)](https://discord.gg/pxrBmy4)
+A pure Dart [TiledMap](https://mapeditor.org) parser.
 
-A Dart Tiled library.
+Thanks to [tiled](https://pub.dev/packages/tiled): 99% of the code is theirs.
+This package does the same things, but is completely independent of Flutter.
+
+I created this package for projects where **pure Dart** is required.
 
 ## Install from Dart Pub Repository
 
 To include the package as a depencency in your `pubspec.yaml`, run the following (or add it manually):
 
 ```sh
-dart pub add tiled
+dart pub add dart_tiledmap
 ```
 
 ## Usage
@@ -17,19 +20,20 @@ dart pub add tiled
 Import the package like this:
 
 ```dart
-    import 'package:tiled/tiled.dart';
+import 'package:dart_tiledmap/dart_tiledmap.dart';
 ```
 
-### Load Tmx Files
+### Load TMX Files
 
 Load a TMX file into a string by any means, and then pass the string to TileMapParser.parseXml():
 
 ```dart
-    final String tmxBody = /* ... */;
-    final TiledMap mapTmx = TileMapParser.parseTmx(tmxBody);
+final String tmxBody = File('path/to.tmx').readAsStringSync();;
+final TiledMap mapTmx = TileMapParser.parseTmx(tmxBody);
 ```
 
-If your tmx file includes a external tsx reference, you have to add a CustomParser
+If your tmx file includes a external tsx reference, you have to add a CustomParser:
+
 ```dart
 class CustomTsxProvider extends TsxProvider {
   @override
@@ -40,20 +44,19 @@ class CustomTsxProvider extends TsxProvider {
   }
 }
 ```
-And use it in the parseTmx method
-```dart
-    final String tmxBody = /* ... */;
-    final TiledMap mapTmx = TileMapParser.parseTmx(tmxBody, tsx: CustomTsxProvider());
 
+And use it in the parseTmx method:
+
+```dart
+final String tmxBody = File('path/to.tmx').readAsStringSync();;
+final TiledMap mapTmx = TileMapParser.parseTmx(tmxBody, tsx: CustomTsxProvider());
 ```
 
-### Load Json Files
-Alternatively load a json file.
+### Load JSON Files
+
+Alternatively load a JSON file:
+
 ```dart
-    final String jsonBody = /* ... */;
-    final TiledMap mapTmx = TileMapParser.parseJson(jsonBody);
+final String jsonBody = File('path/to.json').readAsStringSync();
+final TiledMap mapTmx = TileMapParser.parseJson(jsonBody);
 ```
-
-### Implementation
-
-For further information and more usage examples, please take a look at the examples in [flame_tiled](https://github.com/flame-engine/flame_tiled).
