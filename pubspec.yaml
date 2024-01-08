@@ -1,10 +1,16 @@
 name: dart_tiledmap
-version: 0.1.0
 description: A pure Dart TiledMap library. Parse your TMX files into useful representations.
 homepage: https://github.com/flame-engine/tiled.dart
 
+# Format:
+#   version: major.minor.patch
+# You can calculate the number version code by this formula:
+#   code = m[A]jor * 100 * 100 + m[I]nor * 100 + [P]atch
+# Otherwise: +AAIIPP
+version: 0.1.0
+
 environment:
-  sdk: ">=2.18.0 <3.0.0"
+  sdk: ">=2.18.0"
 
 dependencies:
   archive: ^3.3.0
