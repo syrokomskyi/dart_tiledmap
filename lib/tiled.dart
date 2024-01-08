@@ -2,7 +2,7 @@ library tiled;
 
 import 'dart:collection';
 import 'dart:convert';
-import 'dart:math' show pow, Rectangle;
+import 'dart:math' show atan2, cos, max, min, pow, Rectangle, sin, sqrt;
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -15,7 +15,9 @@ part 'src/common/color.dart';
 part 'src/common/enums.dart';
 part 'src/common/flips.dart';
 part 'src/common/frame.dart';
+part 'src/common/geometry.dart';
 part 'src/common/gid.dart';
+part 'src/common/lerp.dart';
 part 'src/common/point.dart';
 part 'src/common/property.dart';
 part 'src/common/tiled_image.dart';

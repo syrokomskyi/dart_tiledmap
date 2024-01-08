@@ -1,4 +1,4 @@
-/// ! This class is copied and modified to worki from Flutter.
+/// ! This class is copied and modified to work from Flutter.
 /// ! Reason:
 /// ! Remove dependencies on Flutter for projects where pure Dart is required.
 
@@ -11,35 +11,6 @@ part of tiled;
 
 Color _scaleAlpha(Color a, double factor) {
   return a.withAlpha((a.alpha * factor).round().clamp(0, 255));
-}
-
-double _lerpInt(int a, int b, double t) {
-  return a + (b - a) * t;
-}
-
-int _clampInt(int value, int min, int max) {
-  assert(min <= max);
-  if (value < min) {
-    return min;
-  } else if (value > max) {
-    return max;
-  } else {
-    return value;
-  }
-}
-
-double clampDouble(double x, double min, double max) {
-  assert(min <= max && !max.isNaN && !min.isNaN);
-  if (x < min) {
-    return min;
-  }
-  if (x > max) {
-    return max;
-  }
-  if (x.isNaN) {
-    return max;
-  }
-  return x;
 }
 
 ///
