@@ -1,4 +1,4 @@
-library tiled;
+library dart_tiledmap;
 
 import 'dart:collection';
 import 'dart:convert';

@@ -2,7 +2,7 @@
 /// ! Reason:
 /// ! Remove dependencies on Flutter for projects where pure Dart is required.
 
-part of tiled;
+part of dart_tiledmap;
 
 // ignore_for_file: avoid_equals_and_hash_code_on_mutable_classes
 // ignore_for_file: comment_references

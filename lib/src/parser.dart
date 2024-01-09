@@ -1,4 +1,4 @@
-part of tiled;
+part of dart_tiledmap;
 
 class ParsingException implements Exception {
   final String name;

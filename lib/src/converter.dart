@@ -1,4 +1,4 @@
-part of tiled;
+part of dart_tiledmap;
 
 class TmxConverter extends Converter<XmlElement> {
   TmxConverter([super.result]);

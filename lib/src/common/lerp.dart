@@ -4,7 +4,7 @@
 
 // ignore_for_file: parameter_assignments
 
-part of tiled;
+part of dart_tiledmap;
 
 /// Linearly interpolate between two numbers, `a` and `b`, by an extrapolation
 /// factor `t`.
