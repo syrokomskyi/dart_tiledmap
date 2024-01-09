@@ -1,0 +1,206 @@
+part of tiled;
+
+class TmxConverter extends Converter<XmlElement> {
+  TmxConverter(super.result);
+
+  /// Rename an element if [name] presents.
+  @override
+  void setChildren(String name, XmlElement value) {
+    if (name.isNotEmpty && name != value.name.local) {
+      final newValue = XmlElement(XmlName(name), [], value.children);
+      value.replace(newValue);
+    }
+    result.children.add(value);
+  }
+
+  @override
+  Converter<XmlElement> constructConverter(String name) =>
+      TmxConverter(XmlElement(XmlName(name)));
+
+  @override
+  void setStringData(String name, String data) {
+    final element = name.isEmpty ? result : result.findAllElements(name).last;
+    element.innerText = data;
+  }
+
+  @override
+  void setValueOrNothing<V>(
+    String name,
+    V? value, {
+    V? defaults,
+  }) {
+    final v = value ?? defaults;
+    if (_notEmpty(v)) {
+      result.setAttribute(name, v.toString());
+    }
+  }
+}
+
+abstract class Converter<T> {
+  const Converter(this.result);
+
+  final T result;
+
+  void setChildren(String name, T value);
+
+  void setChildrenAs<V>(
+    String name,
+    List<V> values,
+    T Function(Converter<T> converter, V value) convert,
+  ) {
+    for (final value in values) {
+      final converter = constructConverter(name);
+      final r = convert(converter, value);
+      setChildren(name, r);
+    }
+  }
+
+  Converter<T> constructConverter(String name);
+
+  void setBoolOrNothing(
+    String name,
+    // ignore: avoid_positional_boolean_parameters
+    bool? value, {
+    bool? defaults,
+  }) =>
+      setValueOrNothing(name, value, defaults: defaults);
+
+  /// Fill data a last added element.
+  void setData(
+    String name,
+    List<int> data,
+    FileEncoding encoding,
+    Compression? compression, {
+    int level = 9,
+  }) {
+    if (data.isEmpty) {
+      return;
+    }
+
+    if (encoding != FileEncoding.base64) {
+      // TODO(signmotion): Support other file encoding. See [parseLayerData].
+      throw UnsupportedError('Support only base64 encoding.');
+    }
+
+    late final List<int> compressed;
+    switch (compression) {
+      case Compression.zlib:
+        compressed = const ZLibEncoder().encode(data, level: level);
+        break;
+      case Compression.gzip:
+        compressed = GZipEncoder().encode(data, level: level)!;
+        break;
+      case Compression.zstd:
+        throw UnsupportedError('zstd is an unsupported compression.');
+      default:
+        compressed = data;
+        break;
+    }
+
+    final encoded = base64.encode(compressed);
+    setStringData(name, encoded);
+  }
+
+  void setStringData(String name, String data);
+
+  void setCompressionOrNothing(
+    String name,
+    Compression? value, {
+    Compression? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setDoubleOrNothing(
+    String name,
+    double? value, {
+    double? defaults,
+  }) =>
+      setValueOrNothing(name, value, defaults: defaults);
+
+  void setFileEncodingOrNothing(
+    String name,
+    FileEncoding? value, {
+    FileEncoding? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setIntOrNothing(
+    String name,
+    int? value, {
+    int? defaults,
+  }) =>
+      setValueOrNothing(name, value, defaults: defaults);
+
+  void setMapOrientationOrNothing(
+    String name,
+    MapOrientation? value, {
+    MapOrientation? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setRenderOrderOrNothing(
+    String name,
+    RenderOrder? value, {
+    RenderOrder? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setStaggerAxisOrNothing(
+    String name,
+    StaggerAxis? value, {
+    StaggerAxis? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setStaggerIndexOrNothing(
+    String name,
+    StaggerIndex? value, {
+    StaggerIndex? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setStringOrNothing(
+    String name,
+    String? value, {
+    String? defaults,
+  }) =>
+      setValueOrNothing(name, value, defaults: defaults);
+
+  void setTileMapTypeOrNothing(
+    String name,
+    TileMapType? value, {
+    TileMapType? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setTilesetTypeOrNothing(
+    String name,
+    TilesetType? value, {
+    TilesetType? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setValueOrNothing<V>(
+    String name,
+    V? value, {
+    V? defaults,
+  });
+}
+
+bool _notEmpty(dynamic v) => !_empty(v);
+
+bool _empty(dynamic v) {
+  if (v == null) {
+    return true;
+  }
+
+  if (v is bool) {
+    return v == false;
+  }
+
+  if (v is String) {
+    return v.isEmpty;
+  }
+
+  return false;
+}

@@ -103,6 +103,33 @@ class Tileset {
     tileCount = this.tiles.length;
   }
 
+  void convert<T>(Converter<T> c) {
+    c.setStringOrNothing('backgroundcolor', backgroundColor);
+    c.setIntOrNothing('columns', columns);
+    c.setIntOrNothing('firstgid', firstGid);
+    c.setIntOrNothing('margin', margin, defaults: 0);
+    c.setStringOrNothing('name', name);
+    c.setStringOrNothing('objectalignment', objectAlignment.name);
+    c.setStringOrNothing('source', source);
+    c.setIntOrNothing('tilecount', tileCount);
+    c.setIntOrNothing('tilewidth', tileWidth);
+    c.setIntOrNothing('tileheight', tileHeight);
+    c.setStringOrNothing('tiledversion', tiledVersion);
+    c.setStringOrNothing('transparentcolor', transparentColor);
+    c.setTilesetTypeOrNothing('type', type, defaults: TilesetType.tileset);
+    c.setStringOrNothing('version', version, defaults: '1.0');
+
+    // TODO(signmotion): c.setSingleChildOrNothingAs('image', TiledImage.convert);
+    // TODO(signmotion): c.setSingleChildOrNothingAs('grid', Grid.convert);
+    // TODO(signmotion): c.setSingleChildOrNothingAs('tileoffset', TileOffset.convert);
+    // TODO(signmotion): c.setProperties();
+    // TODO(signmotion): c.setChildrenAs('terrains', Terrain.convert);
+
+    // TODO(signmotion): tiles
+
+    // TODO(signmotion): wangSets
+  }
+
   factory Tileset.parse(Parser parser, {TsxProvider? tsx}) {
     final backgroundColor = parser.getStringOrNull('backgroundcolor');
     final columns = parser.getIntOrNull('columns');

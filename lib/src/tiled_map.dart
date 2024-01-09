@@ -310,6 +310,47 @@ class TiledMap {
     );
   }
 
+  void convert<T>(Converter<T> c) {
+    c.setStringOrNothing('backgroundcolor', backgroundColorHex);
+    if (compressionLevel != -1) {
+      c.setIntOrNothing('compressionlevel', compressionLevel, defaults: -1);
+    }
+    c.setIntOrNothing('height', height);
+    c.setIntOrNothing('hexsidelength', hexSideLength);
+    c.setBoolOrNothing('infinite', infinite);
+    c.setIntOrNothing('nextlayerid', nextLayerId);
+    c.setIntOrNothing('nextobjectid', nextObjectId);
+    c.setMapOrientationOrNothing('orientation', orientation);
+    c.setRenderOrderOrNothing(
+      'renderorder',
+      renderOrder,
+      defaults: RenderOrder.rightDown,
+    );
+    c.setStaggerAxisOrNothing('staggeraxis', staggerAxis);
+    c.setStaggerIndexOrNothing('staggerindex', staggerIndex);
+    c.setStringOrNothing('tiledversion', tiledVersion);
+    c.setIntOrNothing('tileheight', tileHeight);
+    c.setIntOrNothing('tilewidth', tileWidth);
+    c.setTileMapTypeOrNothing('type', type);
+    c.setStringOrNothing('version', version);
+    c.setIntOrNothing('width', width);
+
+    c.setChildrenAs<Tileset>('tileset', tilesets, (converter, tileset) {
+      tileset.convert(converter);
+      return converter.result;
+    });
+
+    for (final layer in layers) {
+      c.setChildrenAs<Layer>('layer', [layer], (converter, layer) {
+        layer.convert(converter);
+        return converter.result;
+      });
+    }
+
+    // TODO(signmotion): properties
+    // TODO(signmotion): editorSettings
+  }
+
   factory TiledMap.parse(Parser parser, {List<TsxProvider>? tsxList}) {
     final backgroundColorHex = parser.getStringOrNull('backgroundcolor');
     final backgroundColor = parser.getColorOrNull('backgroundcolor');

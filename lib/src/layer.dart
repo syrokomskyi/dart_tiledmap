@@ -112,6 +112,25 @@ abstract class Layer {
     this.properties = CustomProperties.empty,
   });
 
+  @mustCallSuper
+  void convert<T>(Converter<T> c) {
+    c.setIntOrNothing('id', id);
+    c.setStringOrNothing('name', name, defaults: '');
+    c.setIntOrNothing('x', x, defaults: 0);
+    c.setIntOrNothing('y', y, defaults: 0);
+    c.setDoubleOrNothing('offsetx', offsetX);
+    c.setDoubleOrNothing('offsety', offsetY);
+    c.setDoubleOrNothing('parallaxx', parallaxX, defaults: 1);
+    c.setDoubleOrNothing('parallaxy', parallaxY, defaults: 1);
+    c.setIntOrNothing('startx', startX);
+    c.setIntOrNothing('starty', startY);
+    c.setStringOrNothing('tintcolor', tintColorHex);
+    c.setDoubleOrNothing('opacity', opacity, defaults: 1);
+    c.setBoolOrNothing('visible', visible, defaults: true);
+
+    // TODO(signmotion): properties
+  }
+
   static Layer parse(Parser parser) {
     final type = parser.formatSpecificParsing(
       (json) => json.getLayerType('type'),
@@ -407,6 +426,31 @@ class TileLayer extends Layer {
           type: LayerType.tileLayer,
         );
 
+  @override
+  @mustCallSuper
+  void convert<T>(Converter<T> c) {
+    super.convert(c);
+
+    c.setIntOrNothing('width', width);
+    c.setIntOrNothing('height', height);
+    {
+      final converter = c.constructConverter('data');
+      _convertData(converter);
+      c.setChildren('', converter.result);
+    }
+
+    // c.setStringOrNothing('', _);
+    // c.setIntOrNothing('', _);
+    // c.setDoubleOrNothing('', _);
+  }
+
+  void _convertData<T>(Converter<T> c) {
+    c.setFileEncodingOrNothing('encoding', encoding);
+    c.setCompressionOrNothing('compression', compression);
+    // TODO(signmotion): chunks
+    c.setData('', data ?? [], encoding, compression);
+  }
+
   static List<List<Gid>>? maybeGenerate(
     List<int>? data,
     int width,
@@ -464,6 +508,18 @@ class ObjectGroup extends Layer {
   }) : super(
           type: LayerType.objectGroup,
         );
+
+  @override
+  @mustCallSuper
+  void convert<T>(Converter<T> c) {
+    super.convert(c);
+
+    // TODO
+
+    // c.setStringOrNothing('', _);
+    // c.setIntOrNothing('', _);
+    // c.setDoubleOrNothing('', _);
+  }
 }
 
 class ImageLayer extends Layer {
@@ -511,6 +567,18 @@ class ImageLayer extends Layer {
   }) : super(
           type: LayerType.imageLayer,
         );
+
+  @override
+  @mustCallSuper
+  void convert<T>(Converter<T> c) {
+    super.convert(c);
+
+    // TODO
+
+    // c.setStringOrNothing('', _);
+    // c.setIntOrNothing('', _);
+    // c.setDoubleOrNothing('', _);
+  }
 }
 
 class Group extends Layer {
@@ -538,4 +606,16 @@ class Group extends Layer {
   }) : super(
           type: LayerType.imageLayer,
         );
+
+  @override
+  @mustCallSuper
+  void convert<T>(Converter<T> c) {
+    super.convert(c);
+
+    // TODO
+
+    // c.setStringOrNothing('', _);
+    // c.setIntOrNothing('', _);
+    // c.setDoubleOrNothing('', _);
+  }
 }
