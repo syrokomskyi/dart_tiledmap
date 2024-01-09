@@ -119,7 +119,14 @@ class Tileset {
     c.setTilesetTypeOrNothing('type', type, defaults: TilesetType.tileset);
     c.setStringOrNothing('version', version, defaults: '1.0');
 
-    // TODO(sign): c.setSingleChildOrNothingAs('image', TiledImage.convert);
+    if (image != null) {
+      c.setChildrenAs<TiledImage>(
+        'image',
+        [image!],
+        (converter, tiledImage) => tiledImage.convert(converter).result,
+      );
+    }
+
     // TODO(sign): c.setSingleChildOrNothingAs('grid', Grid.convert);
     // TODO(sign): c.setSingleChildOrNothingAs('tileoffset', TileOffset.convert);
     // TODO(sign): c.setProperties();

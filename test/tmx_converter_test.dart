@@ -72,6 +72,14 @@ void main() {
         reason: doc.toXmlString(pretty: true),
       );
       expect(docOg.length, xmlOg.length);
+
+      final tileset = docOg.single;
+      final image = tileset.findElements('image');
+      expect(
+        image.length,
+        1,
+        reason: tileset.toXmlString(pretty: true),
+      );
     });
 
     test('convert & check TilesetLayer', () {
