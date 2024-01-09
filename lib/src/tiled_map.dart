@@ -342,8 +342,16 @@ class TiledMap {
     );
 
     for (final layer in layers) {
+      final name = switch (layer) {
+        (Group _) => 'group',
+        (ImageLayer _) => 'imagelayer',
+        (ObjectGroup _) => 'objectgroup',
+        (TileLayer _) => 'layer',
+        (_) =>
+          throw UnsupportedError('Layer `${layer.runtimeType}` unsupported.'),
+      };
       c.setChildrenAs<Layer>(
-        'layer',
+        name,
         [layer],
         (converter, layer) => layer.convert(converter).result,
       );

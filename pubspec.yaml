@@ -10,7 +10,7 @@ homepage: https://github.com/signmotion/dart_tiledmap.git
 version: 0.12.0
 
 environment:
-  sdk: ">=2.18.0"
+  sdk: ">=3.0.0"
 
 dependencies:
   archive: ^3.3.0
