@@ -310,7 +310,7 @@ class TiledMap {
     );
   }
 
-  void convert<T>(Converter<T> c) {
+  Converter<T> convert<T>(Converter<T> c) {
     c.setStringOrNothing('backgroundcolor', backgroundColorHex);
     if (compressionLevel != -1) {
       c.setIntOrNothing('compressionlevel', compressionLevel, defaults: -1);
@@ -335,20 +335,24 @@ class TiledMap {
     c.setStringOrNothing('version', version);
     c.setIntOrNothing('width', width);
 
-    c.setChildrenAs<Tileset>('tileset', tilesets, (converter, tileset) {
-      tileset.convert(converter);
-      return converter.result;
-    });
+    c.setChildrenAs<Tileset>(
+      'tileset',
+      tilesets,
+      (converter, tileset) => tileset.convert(converter).result,
+    );
 
     for (final layer in layers) {
-      c.setChildrenAs<Layer>('layer', [layer], (converter, layer) {
-        layer.convert(converter);
-        return converter.result;
-      });
+      c.setChildrenAs<Layer>(
+        'layer',
+        [layer],
+        (converter, layer) => layer.convert(converter).result,
+      );
     }
 
     // TODO(signmotion): properties
     // TODO(signmotion): editorSettings
+
+    return c;
   }
 
   factory TiledMap.parse(Parser parser, {List<TsxProvider>? tsxList}) {

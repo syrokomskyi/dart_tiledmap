@@ -6,9 +6,9 @@ class TileMapConverter {
   }
 
   static XmlDocument convertToTmx(TiledMap map) {
-    final result = XmlDocument.parse('<map/>');
-    map.convert(TmxConverter(result.rootElement));
+    final converter = TmxConverter();
+    map.convert(converter);
 
-    return result;
+    return converter.document;
   }
 }

@@ -15,8 +15,11 @@ void main() {
   });
 
   test('TmxConverter convert a correct map', () {
-    final result = XmlDocument.parse('<map/>');
-    map.convert(TmxConverter(result.rootElement));
-    expect(result.rootElement, XmlDocument.parse(source).rootElement);
+    final doc = TileMapConverter.convertToTmx(map);
+    expect(
+      doc,
+      XmlDocument.parse(source),
+      reason: doc.toXmlString(pretty: true),
+    );
   });
 }

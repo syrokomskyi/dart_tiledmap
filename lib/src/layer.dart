@@ -113,7 +113,7 @@ abstract class Layer {
   });
 
   @mustCallSuper
-  void convert<T>(Converter<T> c) {
+  Converter<T> convert<T>(Converter<T> c) {
     c.setIntOrNothing('id', id);
     c.setStringOrNothing('name', name, defaults: '');
     c.setIntOrNothing('x', x, defaults: 0);
@@ -129,6 +129,8 @@ abstract class Layer {
     c.setBoolOrNothing('visible', visible, defaults: true);
 
     // TODO(signmotion): properties
+
+    return c;
   }
 
   static Layer parse(Parser parser) {
@@ -428,27 +430,26 @@ class TileLayer extends Layer {
 
   @override
   @mustCallSuper
-  void convert<T>(Converter<T> c) {
+  Converter<T> convert<T>(Converter<T> c) {
     super.convert(c);
 
     c.setIntOrNothing('width', width);
     c.setIntOrNothing('height', height);
     {
       final converter = c.constructConverter('data');
-      _convertData(converter);
-      c.setChildren('', converter.result);
+      c.setChildren('', _convertData(converter).result);
     }
 
-    // c.setStringOrNothing('', _);
-    // c.setIntOrNothing('', _);
-    // c.setDoubleOrNothing('', _);
+    return c;
   }
 
-  void _convertData<T>(Converter<T> c) {
+  Converter<T> _convertData<T>(Converter<T> c) {
     c.setFileEncodingOrNothing('encoding', encoding);
     c.setCompressionOrNothing('compression', compression);
     // TODO(signmotion): chunks
     c.setData('', data ?? [], encoding, compression);
+
+    return c;
   }
 
   static List<List<Gid>>? maybeGenerate(
@@ -511,10 +512,10 @@ class ObjectGroup extends Layer {
 
   @override
   @mustCallSuper
-  void convert<T>(Converter<T> c) {
+  Converter<T> convert<T>(Converter<T> c) {
     super.convert(c);
 
-    // TODO
+    throw UnimplementedError();
 
     // c.setStringOrNothing('', _);
     // c.setIntOrNothing('', _);
@@ -570,10 +571,10 @@ class ImageLayer extends Layer {
 
   @override
   @mustCallSuper
-  void convert<T>(Converter<T> c) {
+  Converter<T> convert<T>(Converter<T> c) {
     super.convert(c);
 
-    // TODO
+    throw UnimplementedError();
 
     // c.setStringOrNothing('', _);
     // c.setIntOrNothing('', _);
@@ -609,10 +610,10 @@ class Group extends Layer {
 
   @override
   @mustCallSuper
-  void convert<T>(Converter<T> c) {
+  Converter<T> convert<T>(Converter<T> c) {
     super.convert(c);
 
-    // TODO
+    throw UnimplementedError();
 
     // c.setStringOrNothing('', _);
     // c.setIntOrNothing('', _);

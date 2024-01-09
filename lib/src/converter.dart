@@ -1,7 +1,18 @@
 part of tiled;
 
 class TmxConverter extends Converter<XmlElement> {
-  TmxConverter(super.result);
+  TmxConverter([super.result]);
+
+  XmlDocument get document {
+    final declaration = XmlDeclaration()
+      ..version = '1.0'
+      ..encoding = 'UTF-8';
+
+    return XmlDocument([declaration, result]);
+  }
+
+  @override
+  XmlElement constructEmptyResult() => XmlElement(XmlName('map'));
 
   /// Rename an element if [name] presents.
   @override
@@ -37,9 +48,13 @@ class TmxConverter extends Converter<XmlElement> {
 }
 
 abstract class Converter<T> {
-  const Converter(this.result);
+  Converter(T? result) {
+    this.result = result ?? constructEmptyResult();
+  }
 
-  final T result;
+  late final T result;
+
+  T constructEmptyResult();
 
   void setChildren(String name, T value);
 

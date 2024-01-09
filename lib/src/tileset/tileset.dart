@@ -103,7 +103,7 @@ class Tileset {
     tileCount = this.tiles.length;
   }
 
-  void convert<T>(Converter<T> c) {
+  Converter<T> convert<T>(Converter<T> c) {
     c.setStringOrNothing('backgroundcolor', backgroundColor);
     c.setIntOrNothing('columns', columns);
     c.setIntOrNothing('firstgid', firstGid);
@@ -128,6 +128,8 @@ class Tileset {
     // TODO(signmotion): tiles
 
     // TODO(signmotion): wangSets
+
+    return c;
   }
 
   factory Tileset.parse(Parser parser, {TsxProvider? tsx}) {
