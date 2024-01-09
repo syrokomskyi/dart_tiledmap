@@ -93,7 +93,7 @@ abstract class Converter<T> {
     }
 
     if (encoding != FileEncoding.base64) {
-      // TODO(signmotion): Support other file encoding. See [parseLayerData].
+      // TODO(sign): Support other file encoding. See [parseLayerData].
       throw UnsupportedError('Support only base64 encoding.');
     }
 

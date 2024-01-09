@@ -5,7 +5,7 @@ import 'package:test/test.dart';
 import 'package:xml/xml.dart';
 
 void main() {
-  const pathToMap = './test/fixtures/test.tmx';
+  const pathToMap = './test/fixtures/imagelayer.tmx';
   late final String source;
   late final TiledMap map;
 
@@ -14,7 +14,7 @@ void main() {
     map = TileMapParser.parseTmx(source);
   });
 
-  test('TmxConverter convert a correct map', () {
+  test('TmxConverter imagelayer', () {
     final doc = TileMapConverter.convertToTmx(map);
     expect(
       doc,

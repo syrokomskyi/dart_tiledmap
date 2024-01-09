@@ -128,7 +128,7 @@ abstract class Layer {
     c.setDoubleOrNothing('opacity', opacity, defaults: 1);
     c.setBoolOrNothing('visible', visible, defaults: true);
 
-    // TODO(signmotion): properties
+    // TODO(sign): properties
 
     return c;
   }
@@ -446,7 +446,7 @@ class TileLayer extends Layer {
   Converter<T> _convertData<T>(Converter<T> c) {
     c.setFileEncodingOrNothing('encoding', encoding);
     c.setCompressionOrNothing('compression', compression);
-    // TODO(signmotion): chunks
+    // TODO(sign): chunks
     c.setData('', data ?? [], encoding, compression);
 
     return c;
@@ -574,11 +574,15 @@ class ImageLayer extends Layer {
   Converter<T> convert<T>(Converter<T> c) {
     super.convert(c);
 
-    throw UnimplementedError();
+    c.setStringOrNothing('transparentcolor', transparentColorHex);
+    {
+      final converter = c.constructConverter('image');
+      c.setChildren('', image.convert(converter).result);
+    }
+    c.setBoolOrNothing('repeatx', repeatX);
+    c.setBoolOrNothing('repeaty', repeatY);
 
-    // c.setStringOrNothing('', _);
-    // c.setIntOrNothing('', _);
-    // c.setDoubleOrNothing('', _);
+    return c;
   }
 }
 

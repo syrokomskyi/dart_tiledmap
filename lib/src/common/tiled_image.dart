@@ -33,6 +33,16 @@ class TiledImage {
     this.trans,
   });
 
+  Converter<T> convert<T>(Converter<T> c) {
+    c.setStringOrNothing('source', source);
+    c.setStringOrNothing('format', format);
+    c.setIntOrNothing('width', width);
+    c.setIntOrNothing('height', height);
+    c.setStringOrNothing('trans', trans);
+
+    return c;
+  }
+
   TiledImage.parse(Parser parser)
       : this(
           source: parser.getStringOrNull('source'),

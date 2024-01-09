@@ -349,8 +349,8 @@ class TiledMap {
       );
     }
 
-    // TODO(signmotion): properties
-    // TODO(signmotion): editorSettings
+    // TODO(sign): properties
+    // TODO(sign): editorSettings
 
     return c;
   }

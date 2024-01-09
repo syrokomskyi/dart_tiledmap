@@ -119,15 +119,15 @@ class Tileset {
     c.setTilesetTypeOrNothing('type', type, defaults: TilesetType.tileset);
     c.setStringOrNothing('version', version, defaults: '1.0');
 
-    // TODO(signmotion): c.setSingleChildOrNothingAs('image', TiledImage.convert);
-    // TODO(signmotion): c.setSingleChildOrNothingAs('grid', Grid.convert);
-    // TODO(signmotion): c.setSingleChildOrNothingAs('tileoffset', TileOffset.convert);
-    // TODO(signmotion): c.setProperties();
-    // TODO(signmotion): c.setChildrenAs('terrains', Terrain.convert);
+    // TODO(sign): c.setSingleChildOrNothingAs('image', TiledImage.convert);
+    // TODO(sign): c.setSingleChildOrNothingAs('grid', Grid.convert);
+    // TODO(sign): c.setSingleChildOrNothingAs('tileoffset', TileOffset.convert);
+    // TODO(sign): c.setProperties();
+    // TODO(sign): c.setChildrenAs('terrains', Terrain.convert);
 
-    // TODO(signmotion): tiles
+    // TODO(sign): tiles
 
-    // TODO(signmotion): wangSets
+    // TODO(sign): wangSets
 
     return c;
   }
