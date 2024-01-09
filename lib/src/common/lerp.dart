@@ -2,6 +2,8 @@
 /// ! Reason:
 /// ! Remove dependencies on Flutter for projects where pure Dart is required.
 
+// ignore_for_file: parameter_assignments
+
 part of tiled;
 
 /// Linearly interpolate between two numbers, `a` and `b`, by an extrapolation
