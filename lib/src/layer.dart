@@ -515,11 +515,19 @@ class ObjectGroup extends Layer {
   Converter<T> convert<T>(Converter<T> c) {
     super.convert(c);
 
-    throw UnimplementedError();
+    c.setStringOrNothing(
+      'color',
+      colorHex,
+      defaults: ObjectGroup.defaultColorHex,
+    );
 
-    // c.setStringOrNothing('', _);
-    // c.setIntOrNothing('', _);
-    // c.setDoubleOrNothing('', _);
+    c.setChildrenAs<TiledObject>(
+      'object',
+      objects,
+      (converter, o) => o.convert(converter).result,
+    );
+
+    return c;
   }
 }
 

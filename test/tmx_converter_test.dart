@@ -20,11 +20,42 @@ void main() {
 
     test('convert & check ImageLayer', () {
       final doc = TileMapConverter.convertToTmx(map);
+      final docOg = doc.findAllElements('imagelayer');
+      final xmlOg = xml.findAllElements('imagelayer');
       expect(
-        doc.findAllElements('imagelayer').length,
-        xml.findAllElements('imagelayer').length,
+        docOg.length,
+        2,
         reason: doc.toXmlString(pretty: true),
       );
+      expect(docOg.length, xmlOg.length);
+    });
+  });
+
+  group('TmxConverter ObjectGroup & Object', () {
+    setUp(() => load('./test/fixtures/objectgroup.tmx'));
+
+    test('convert & check ObjectGroup', () {
+      final doc = TileMapConverter.convertToTmx(map);
+      final docOg = doc.findAllElements('objectgroup');
+      final xmlOg = xml.findAllElements('objectgroup');
+      expect(
+        docOg.length,
+        2,
+        reason: doc.toXmlString(pretty: true),
+      );
+      expect(docOg.length, xmlOg.length);
+    });
+
+    test('convert & check Object', () {
+      final doc = TileMapConverter.convertToTmx(map);
+      final docOg = doc.findAllElements('object');
+      final xmlOg = xml.findAllElements('object');
+      expect(
+        docOg.length,
+        6,
+        reason: doc.toXmlString(pretty: true),
+      );
+      expect(docOg.length, xmlOg.length);
     });
   });
 
@@ -33,20 +64,26 @@ void main() {
 
     test('convert & check Tileset', () {
       final doc = TileMapConverter.convertToTmx(map);
+      final docOg = doc.findAllElements('tileset');
+      final xmlOg = xml.findAllElements('tileset');
       expect(
-        doc.findAllElements('tileset').length,
-        xml.findAllElements('tileset').length,
+        docOg.length,
+        1,
         reason: doc.toXmlString(pretty: true),
       );
+      expect(docOg.length, xmlOg.length);
     });
 
     test('convert & check TilesetLayer', () {
       final doc = TileMapConverter.convertToTmx(map);
+      final docOg = doc.findAllElements('layer');
+      final xmlOg = xml.findAllElements('layer');
       expect(
-        doc.findAllElements('layer').length,
-        xml.findAllElements('layer').length,
+        docOg.length,
+        1,
         reason: doc.toXmlString(pretty: true),
       );
+      expect(docOg.length, xmlOg.length);
     });
   });
 }

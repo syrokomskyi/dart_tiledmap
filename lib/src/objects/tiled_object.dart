@@ -58,6 +58,7 @@ class TiledObject {
   bool ellipse;
   bool point;
   bool rectangle;
+  bool tile;
 
   Template? template;
   Text? text;
@@ -84,6 +85,7 @@ class TiledObject {
     this.ellipse = false,
     this.point = false,
     this.rectangle = false,
+    this.tile = false,
     this.template,
     this.text,
     this.visible = true,
@@ -97,6 +99,33 @@ class TiledObject {
   bool get isPoint => point;
   bool get isEllipse => ellipse;
   bool get isRectangle => rectangle;
+  bool get isTile => tile;
+
+  @mustCallSuper
+  Converter<T> convert<T>(Converter<T> c) {
+    c.setDoubleOrNothing('x', x, defaults: 0);
+    c.setDoubleOrNothing('y', y, defaults: 0);
+    c.setDoubleOrNothing('height', height, defaults: 0);
+    c.setDoubleOrNothing('width', width, defaults: 0);
+    c.setDoubleOrNothing('rotation', rotation, defaults: 0);
+    c.setBoolOrNothing('visible', visible);
+    c.setIntOrNothing('id', id);
+    c.setIntOrNothing('gid', gid);
+    c.setStringOrNothing('name', name);
+
+    c.setStringOrNothing('type', type);
+
+    // TODO(sign): ellipse
+    // TODO(sign): point
+    // TODO(sign): text
+    // TODO(sign): template
+    // TODO(sign): properties
+    // TODO(sign): polygon
+    // TODO(sign): polyline
+    // TODO(sign): rectangle
+
+    return c;
+  }
 
   factory TiledObject.parse(Parser parser) {
     final x = parser.getDouble('x', defaults: 0);
@@ -134,6 +163,8 @@ class TiledObject {
 
     final rectangle = polyline.isEmpty && polygon.isEmpty && !ellipse && !point;
 
+    final tile = gid != null;
+
     return TiledObject(
       id: id,
       name: name,
@@ -147,6 +178,7 @@ class TiledObject {
       ellipse: ellipse,
       point: point,
       rectangle: rectangle,
+      tile: tile,
       template: template,
       text: text,
       visible: visible,
