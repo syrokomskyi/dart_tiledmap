@@ -35,9 +35,10 @@ class TiledImage {
 
   Converter<T> convert<T>(Converter<T> c) {
     c.setStringOrNothing('source', source);
-    c.setStringOrNothing('format', format);
     c.setIntOrNothing('width', width);
     c.setIntOrNothing('height', height);
+
+    c.setStringOrNothing('format', format);
     c.setStringOrNothing('trans', trans);
 
     return c;

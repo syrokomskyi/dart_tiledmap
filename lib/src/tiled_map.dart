@@ -311,11 +311,15 @@ class TiledMap {
   }
 
   Converter<T> convert<T>(Converter<T> c) {
+    c.setIntOrNothing('width', width);
+    c.setIntOrNothing('height', height);
+
+    c.setIntOrNothing('tileheight', tileHeight);
+    c.setIntOrNothing('tilewidth', tileWidth);
     c.setStringOrNothing('backgroundcolor', backgroundColorHex);
     if (compressionLevel != -1) {
       c.setIntOrNothing('compressionlevel', compressionLevel, defaults: -1);
     }
-    c.setIntOrNothing('height', height);
     c.setIntOrNothing('hexsidelength', hexSideLength);
     c.setBoolOrNothing('infinite', infinite);
     c.setIntOrNothing('nextlayerid', nextLayerId);
@@ -329,11 +333,15 @@ class TiledMap {
     c.setStaggerAxisOrNothing('staggeraxis', staggerAxis);
     c.setStaggerIndexOrNothing('staggerindex', staggerIndex);
     c.setStringOrNothing('tiledversion', tiledVersion);
-    c.setIntOrNothing('tileheight', tileHeight);
-    c.setIntOrNothing('tilewidth', tileWidth);
     c.setTileMapTypeOrNothing('type', type);
     c.setStringOrNothing('version', version);
-    c.setIntOrNothing('width', width);
+
+    {
+      final converter = c.constructConverter('properties');
+      c.setChildren('', properties.convert(converter).result);
+    }
+
+    // TODO(sign): editorSettings
 
     c.setChildrenAs<Tileset>(
       'tileset',
@@ -356,13 +364,6 @@ class TiledMap {
         (converter, layer) => layer.convert(converter).result,
       );
     }
-
-    {
-      final converter = c.constructConverter('properties');
-      c.setChildren('', properties.convert(converter).result);
-    }
-
-    // TODO(sign): editorSettings
 
     return c;
   }

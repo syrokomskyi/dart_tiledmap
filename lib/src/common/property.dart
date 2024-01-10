@@ -25,11 +25,12 @@ class Property<T> {
 
   Converter<T> convert<T>(Converter<T> c) {
     c.setStringOrNothing('name', name);
-    c.setStringOrNothing('type', type.name);
 
     // TODO(sign): Respect a [Color] value.
     // TODO(sign): Respect a [MultiString] value. Introduce [MultistringProperty].
     c.setStringOrNothing('value', value.toString());
+
+    c.setStringOrNothing('type', type.name);
 
     return c;
   }

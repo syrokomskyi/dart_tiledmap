@@ -104,16 +104,17 @@ class Tileset {
   }
 
   Converter<T> convert<T>(Converter<T> c) {
-    c.setStringOrNothing('backgroundcolor', backgroundColor);
-    c.setIntOrNothing('columns', columns);
-    c.setIntOrNothing('firstgid', firstGid);
-    c.setIntOrNothing('margin', margin, defaults: 0);
     c.setStringOrNothing('name', name);
-    c.setStringOrNothing('objectalignment', objectAlignment.name);
-    c.setStringOrNothing('source', source);
-    c.setIntOrNothing('tilecount', tileCount);
     c.setIntOrNothing('tilewidth', tileWidth);
     c.setIntOrNothing('tileheight', tileHeight);
+    c.setIntOrNothing('tilecount', tileCount);
+    c.setStringOrNothing('source', source);
+
+    c.setIntOrNothing('firstgid', firstGid);
+    c.setStringOrNothing('objectalignment', objectAlignment.name);
+    c.setStringOrNothing('backgroundcolor', backgroundColor);
+    c.setIntOrNothing('columns', columns);
+    c.setIntOrNothing('margin', margin, defaults: 0);
     c.setStringOrNothing('tiledversion', tiledVersion);
     c.setStringOrNothing('transparentcolor', transparentColor);
     c.setTilesetTypeOrNothing('type', type, defaults: TilesetType.tileset);

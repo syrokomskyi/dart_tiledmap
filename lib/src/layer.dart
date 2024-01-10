@@ -114,10 +114,11 @@ abstract class Layer {
 
   @mustCallSuper
   Converter<T> convert<T>(Converter<T> c) {
-    c.setIntOrNothing('id', id);
     c.setStringOrNothing('name', name, defaults: '');
     c.setIntOrNothing('x', x, defaults: 0);
     c.setIntOrNothing('y', y, defaults: 0);
+    c.setIntOrNothing('id', id);
+
     c.setDoubleOrNothing('offsetx', offsetX);
     c.setDoubleOrNothing('offsety', offsetY);
     c.setDoubleOrNothing('parallaxx', parallaxX, defaults: 1);
@@ -626,9 +627,5 @@ class Group extends Layer {
     super.convert(c);
 
     throw UnimplementedError();
-
-    // c.setStringOrNothing('', _);
-    // c.setIntOrNothing('', _);
-    // c.setDoubleOrNothing('', _);
   }
 }
