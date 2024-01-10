@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:dart_tiledmap/dart_tiledmap.dart';
 import 'package:test/test.dart';
 import 'package:xml/xml.dart';
@@ -92,6 +93,34 @@ void main() {
         reason: doc.toXmlString(pretty: true),
       );
       expect(docOg.length, xmlOg.length);
+    });
+  });
+
+  group('TmxConverter Custom Properties', () {
+    setUp(() => load('./test/fixtures/test_custom_properties.tmx'));
+
+    test('convert & check custom properties for map', () {
+      final doc = TileMapConverter.convertToTmx(map);
+      final docProperties = doc.findAllElements('property');
+      final xmlProperties = xml.findAllElements('property');
+      final sdoc = doc.toXmlString(pretty: true);
+      expect(docProperties.length, 8, reason: sdoc);
+      expect(docProperties.length, xmlProperties.length);
+
+      final sxml = xml.toXmlString(pretty: true);
+      for (final x in xmlProperties) {
+        final p = docProperties.firstWhereOrNull(
+          (e) => e.getAttribute('name') == x.getAttribute('name'),
+        );
+        expect(p, isNotNull, reason: 'recovered\n$sdoc\n\noriginal\n$sxml');
+        final type = p!.getAttribute('type');
+        expect(p.getAttribute('type'), type);
+        final value = x.getAttribute('value');
+        // TODO(sign): Respect all types.
+        if (!['color'].contains(type) && value != null) {
+          expect(p.getAttribute('value'), value, reason: type);
+        }
+      }
     });
   });
 }

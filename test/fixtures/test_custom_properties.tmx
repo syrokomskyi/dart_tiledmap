@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="12" height="12" tilewidth="32" tileheight="32" infinite="0" nextlayerid="1" nextobjectid="1">
+ <properties>
+  <property name="map_bool_property" type="bool" value="true"/>
+  <property name="map_color_property" type="color" value="#11223344"/>
+  <property name="map_file_property" type="file" value="icons.png"/>
+  <property name="map_float_property" type="float" value="12.34"/>
+  <property name="map_integer_property" type="int" value="42"/>
+  <property name="map_multiline_string">Hello,
+World</property>
+  <property name="map_object_property" type="object" value="12"/>
+  <property name="map_string_property" value="test_value"/>
+ </properties>
+</map>

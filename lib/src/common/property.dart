@@ -23,6 +23,17 @@ class Property<T> {
     required this.value,
   });
 
+  Converter<T> convert<T>(Converter<T> c) {
+    c.setStringOrNothing('name', name);
+    c.setStringOrNothing('type', type.name);
+
+    // TODO(sign): Respect a [Color] value.
+    // TODO(sign): Respect a [MultiString] value. Introduce [MultistringProperty].
+    c.setStringOrNothing('value', value.toString());
+
+    return c;
+  }
+
   static Property<Object> parse(Parser parser) {
     final name = parser.getString('name');
     final type = parser.getPropertyType('type', defaults: PropertyType.string);
@@ -112,6 +123,16 @@ class CustomProperties extends Iterable<Property<Object>> {
   final Map<String, Property<Object>> byName;
 
   const CustomProperties(this.byName);
+
+  Converter<T> convert<T>(Converter<T> c) {
+    c.setChildrenAs<Property<Object>>(
+      'property',
+      byName.values.toList(),
+      (converter, property) => property.convert(converter).result,
+    );
+
+    return c;
+  }
 
   /// Get a property value by its name.
   ///

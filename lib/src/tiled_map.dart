@@ -357,7 +357,11 @@ class TiledMap {
       );
     }
 
-    // TODO(sign): properties
+    {
+      final converter = c.constructConverter('properties');
+      c.setChildren('', properties.convert(converter).result);
+    }
+
     // TODO(sign): editorSettings
 
     return c;
