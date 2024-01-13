@@ -103,13 +103,13 @@ class TiledObject {
 
   @mustCallSuper
   Converter<T> convert<T>(Converter<T> c) {
+    c.setIntOrNothing('id', id);
+    c.setIntOrNothing('gid', gid);
     c.setStringOrNothing('name', name);
     c.setDoubleOrNothing('x', x, defaults: 0);
     c.setDoubleOrNothing('y', y, defaults: 0);
     c.setDoubleOrNothing('width', width, defaults: 0);
     c.setDoubleOrNothing('height', height, defaults: 0);
-    c.setIntOrNothing('id', id);
-    c.setIntOrNothing('gid', gid);
     c.setDoubleOrNothing('rotation', rotation, defaults: 0);
     c.setBoolOrNothing('visible', visible);
 
