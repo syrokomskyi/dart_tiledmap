@@ -83,7 +83,11 @@ abstract class Converter<T> {
     bool? value, {
     bool? defaults,
   }) =>
-      setValueOrNothing(name, value, defaults: defaults);
+      setValueOrNothing(
+        name,
+        (value ?? defaults ?? false) ? 1 : 0,
+        defaults: (defaults ?? false) ? 1 : 0,
+      );
 
   /// Fill data a last added element.
   void setDataOrNothing(
