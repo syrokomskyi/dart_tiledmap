@@ -119,8 +119,8 @@ abstract class Layer {
     c.setIntOrNothing('y', y, defaults: 0);
     c.setIntOrNothing('id', id);
 
-    c.setDoubleOrNothing('offsetx', offsetX);
-    c.setDoubleOrNothing('offsety', offsetY);
+    c.setDoubleOrNothing('offsetx', offsetX, defaults: 0);
+    c.setDoubleOrNothing('offsety', offsetY, defaults: 0);
     c.setDoubleOrNothing('parallaxx', parallaxX, defaults: 1);
     c.setDoubleOrNothing('parallaxy', parallaxY, defaults: 1);
     c.setIntOrNothing('startx', startX);
