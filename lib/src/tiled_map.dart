@@ -343,7 +343,7 @@ class TiledMap {
 
     // TODO(sign): editorSettings
 
-    c.setChildrenAs<Tileset>(
+    c.setChildrenAs(
       'tileset',
       tilesets,
       (converter, tileset) => tileset.convert(converter).result,
@@ -358,7 +358,7 @@ class TiledMap {
         (_) =>
           throw UnsupportedError('Layer `${layer.runtimeType}` unsupported.'),
       };
-      c.setChildrenAs<Layer>(
+      c.setChildrenAs(
         name,
         [layer],
         (converter, layer) => layer.convert(converter).result,

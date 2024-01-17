@@ -522,7 +522,7 @@ class ObjectGroup extends Layer {
       defaults: ObjectGroup.defaultColorHex,
     );
 
-    c.setChildrenAs<TiledObject>(
+    c.setChildrenAs(
       'object',
       objects,
       (converter, o) => o.convert(converter).result,

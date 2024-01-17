@@ -128,7 +128,7 @@ class CustomProperties extends Iterable<Property<Object>> {
   const CustomProperties(this.byName);
 
   Converter<T> convert<T>(Converter<T> c) {
-    c.setChildrenAs<Property<Object>>(
+    c.setChildrenAs(
       'property',
       byName.values.toList(),
       (converter, property) => property.convert(converter).result,

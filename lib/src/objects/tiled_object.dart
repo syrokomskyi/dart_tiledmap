@@ -118,7 +118,7 @@ class TiledObject {
 
     // text
     if (isText) {
-      c.setChildrenAs<Text>(
+      c.setChildrenAs(
         'text',
         [text!],
         (converter, text) => text.convert(converter).result,

@@ -121,7 +121,7 @@ class Tileset {
     c.setStringOrNothing('version', version, defaults: '1.0');
 
     if (image != null) {
-      c.setChildrenAs<TiledImage>(
+      c.setChildrenAs(
         'image',
         [image!],
         (converter, tiledImage) => tiledImage.convert(converter).result,
