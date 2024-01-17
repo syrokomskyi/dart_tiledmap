@@ -29,10 +29,13 @@ class TmxConverter extends Converter<XmlElement> {
       TmxConverter(XmlElement(XmlName(name)));
 
   @override
-  void setStringData(String name, String data) {
+  void setStringDataOrNothing(String name, String data) {
     final element = name.isEmpty ? result : result.findAllElements(name).last;
     element.innerText = data;
   }
+
+  @override
+  void setInnerTextOrNothing(String text) => result.innerText = text;
 
   @override
   void setValueOrNothing<V>(
@@ -83,7 +86,7 @@ abstract class Converter<T> {
       setValueOrNothing(name, value, defaults: defaults);
 
   /// Fill data a last added element.
-  void setData(
+  void setDataOrNothing(
     String name,
     List<int> data,
     FileEncoding encoding,
@@ -115,10 +118,12 @@ abstract class Converter<T> {
     }
 
     final encoded = base64.encode(compressed);
-    setStringData(name, encoded);
+    setStringDataOrNothing(name, encoded);
   }
 
-  void setStringData(String name, String data);
+  void setStringDataOrNothing(String name, String data);
+
+  void setInnerTextOrNothing(String text);
 
   void setCompressionOrNothing(
     String name,
@@ -142,6 +147,13 @@ abstract class Converter<T> {
     String name,
     FileEncoding? value, {
     FileEncoding? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setHAlignOrNothing(
+    String name,
+    HAlign? value, {
+    HAlign? defaults,
   }) =>
       setValueOrNothing(name, value?.name, defaults: defaults);
 
@@ -198,6 +210,13 @@ abstract class Converter<T> {
     String name,
     TilesetType? value, {
     TilesetType? defaults,
+  }) =>
+      setValueOrNothing(name, value?.name, defaults: defaults);
+
+  void setVAlignOrNothing(
+    String name,
+    VAlign? value, {
+    VAlign? defaults,
   }) =>
       setValueOrNothing(name, value?.name, defaults: defaults);
 

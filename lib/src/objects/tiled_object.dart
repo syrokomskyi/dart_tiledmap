@@ -99,6 +99,7 @@ class TiledObject {
   bool get isPoint => point;
   bool get isEllipse => ellipse;
   bool get isRectangle => rectangle;
+  bool get isText => text != null;
   bool get isTile => tile;
 
   @mustCallSuper
@@ -115,9 +116,17 @@ class TiledObject {
 
     c.setStringOrNothing('type', type);
 
+    // text
+    if (isText) {
+      c.setChildrenAs<Text>(
+        'text',
+        [text!],
+        (converter, text) => text.convert(converter).result,
+      );
+    }
+
     // TODO(sign): ellipse
     // TODO(sign): point
-    // TODO(sign): text
     // TODO(sign): template
     // TODO(sign): properties
     // TODO(sign): polygon

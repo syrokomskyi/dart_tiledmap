@@ -69,6 +69,24 @@ class Text {
     this.wrap = false,
   });
 
+  Converter<T> convert<T>(Converter<T> c) {
+    c.setStringOrNothing('fontFamily', fontFamily, defaults: 'sans-serif');
+    c.setIntOrNothing('pixelSize', pixelSize, defaults: 16);
+    c.setStringOrNothing('color', color, defaults: '#000000');
+    c.setHAlignOrNothing('hAlign', hAlign, defaults: HAlign.left);
+    c.setVAlignOrNothing('vAlign', vAlign, defaults: VAlign.top);
+    c.setBoolOrNothing('bold', bold, defaults: false);
+    c.setBoolOrNothing('italic', italic, defaults: false);
+    c.setBoolOrNothing('underline', underline, defaults: false);
+    c.setBoolOrNothing('strikeout', strikeout, defaults: false);
+    c.setBoolOrNothing('kerning', kerning, defaults: true);
+    c.setBoolOrNothing('wrap', wrap, defaults: false);
+
+    c.setInnerTextOrNothing(text);
+
+    return c;
+  }
+
   Text.parse(Parser parser)
       : this(
           fontFamily: parser.getString('fontFamily', defaults: 'sans-serif'),

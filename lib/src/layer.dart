@@ -448,7 +448,7 @@ class TileLayer extends Layer {
     c.setFileEncodingOrNothing('encoding', encoding);
     c.setCompressionOrNothing('compression', compression);
     // TODO(sign): chunks
-    c.setData('', data ?? [], encoding, compression);
+    c.setDataOrNothing('', data ?? [], encoding, compression);
 
     return c;
   }

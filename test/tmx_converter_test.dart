@@ -135,4 +135,69 @@ void main() {
       }
     });
   });
+
+  group('TmxConverter ObjectGroup', () {
+    setUp(() => load('./test/fixtures/objectgroup.tmx'));
+
+    test('convert & check the top level of object groups', () {
+      final newDoc = TileMapConverter.convertToTmx(map);
+      final sNewDoc = newDoc.toXmlString(pretty: true);
+      final newDocProperties = newDoc.findAllElements('objectgroup');
+
+      final oldDoc = xml;
+      final oldDocProperties = oldDoc.findAllElements('objectgroup');
+
+      expect(newDocProperties.length, 2, reason: sNewDoc);
+      expect(newDocProperties.length, oldDocProperties.length);
+    });
+
+    test('convert & check the objects into the object groups', () {
+      final newDoc = TileMapConverter.convertToTmx(map);
+      final sNewDoc = newDoc.toXmlString(pretty: true);
+      final newDocProperties = newDoc.findAllElements('object');
+
+      final oldDoc = xml;
+      final sOldDoc = oldDoc.toXmlString(pretty: true);
+      final oldDocProperties = oldDoc.findAllElements('object');
+
+      expect(newDocProperties.length, 6, reason: sNewDoc);
+      expect(newDocProperties.length, oldDocProperties.length);
+
+      for (final oldX in oldDocProperties) {
+        final newX = newDocProperties.firstWhereOrNull(
+          (nx) => nx.getAttribute('id') == oldX.getAttribute('id'),
+        );
+        expect(
+          newX,
+          isNotNull,
+          reason: 'recovered\n$sNewDoc\n\noriginal\n$sOldDoc',
+        );
+
+        // a special attention to a multiline text
+        if (newX!.getAttribute('id') == '5') {
+          final found = newX.findElements('text');
+          expect(found.length, 1, reason: '$newX\n$oldX');
+          expect(found.single.innerText, 'Hello World', reason: '$found');
+        }
+
+        const attributes = [
+          'id',
+          'gid',
+          'name',
+          'x',
+          'y',
+          'width',
+          'height',
+          'rotation',
+          'visible',
+          'type',
+        ];
+        for (final aname in attributes) {
+          final newValue = newX.getAttribute(aname);
+          final oldValue = oldX.getAttribute(aname);
+          expect(newValue, oldValue, reason: '`$aname` for `$oldX`\n$sNewDoc');
+        }
+      }
+    });
+  });
 }
