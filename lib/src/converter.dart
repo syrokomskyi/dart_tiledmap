@@ -130,7 +130,7 @@ abstract class Converter<T> {
     Compression? value, {
     Compression? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setDoubleOrNothing(
     String name,
@@ -148,14 +148,14 @@ abstract class Converter<T> {
     FileEncoding? value, {
     FileEncoding? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setHAlignOrNothing(
     String name,
     HAlign? value, {
     HAlign? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setIntOrNothing(
     String name,
@@ -169,28 +169,28 @@ abstract class Converter<T> {
     MapOrientation? value, {
     MapOrientation? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setRenderOrderOrNothing(
     String name,
     RenderOrder? value, {
     RenderOrder? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setStaggerAxisOrNothing(
     String name,
     StaggerAxis? value, {
     StaggerAxis? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setStaggerIndexOrNothing(
     String name,
     StaggerIndex? value, {
     StaggerIndex? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setStringOrNothing(
     String name,
@@ -204,21 +204,21 @@ abstract class Converter<T> {
     TileMapType? value, {
     TileMapType? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setTilesetTypeOrNothing(
     String name,
     TilesetType? value, {
     TilesetType? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setVAlignOrNothing(
     String name,
     VAlign? value, {
     VAlign? defaults,
   }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults);
+      setValueOrNothing(name, value?.name ?? defaults, defaults: defaults);
 
   void setValueOrNothing<V>(
     String name,
