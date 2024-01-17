@@ -30,7 +30,9 @@ class Property<T> {
     // TODO(sign): Respect a [MultiString] value. Introduce [MultistringProperty].
     c.setStringOrNothing('value', value.toString());
 
-    c.setStringOrNothing('type', type.name);
+    if (type != PropertyType.string) {
+      c.setStringOrNothing('type', type.name);
+    }
 
     return c;
   }
