@@ -111,7 +111,7 @@ class TiledObject {
     c.setDoubleOrNothing('width', width, defaults: 0);
     c.setDoubleOrNothing('height', height, defaults: 0);
     c.setDoubleOrNothing('rotation', rotation, defaults: 0);
-    c.setBoolOrNothing('visible', visible);
+    c.setBoolOrNothing('visible', visible, defaults: true);
 
     c.setStringOrNothing('type', type);
 

@@ -100,25 +100,37 @@ void main() {
     setUp(() => load('./test/fixtures/test_custom_properties.tmx'));
 
     test('convert & check custom properties for map', () {
-      final doc = TileMapConverter.convertToTmx(map);
-      final docProperties = doc.findAllElements('property');
-      final xmlProperties = xml.findAllElements('property');
-      final sdoc = doc.toXmlString(pretty: true);
-      expect(docProperties.length, 8, reason: sdoc);
-      expect(docProperties.length, xmlProperties.length);
+      final newDoc = TileMapConverter.convertToTmx(map);
+      final sNewDoc = newDoc.toXmlString(pretty: true);
+      final newDocProperties = newDoc.findAllElements('property');
 
-      final sxml = xml.toXmlString(pretty: true);
-      for (final x in xmlProperties) {
-        final p = docProperties.firstWhereOrNull(
-          (e) => e.getAttribute('name') == x.getAttribute('name'),
+      final oldDoc = xml;
+      final oldDocProperties = oldDoc.findAllElements('property');
+
+      expect(newDocProperties.length, 8, reason: sNewDoc);
+      expect(newDocProperties.length, oldDocProperties.length);
+
+      final sOldDoc = oldDoc.toXmlString(pretty: true);
+      for (final oldX in oldDocProperties) {
+        final newX = newDocProperties.firstWhereOrNull(
+          (nx) => nx.getAttribute('name') == oldX.getAttribute('name'),
         );
-        expect(p, isNotNull, reason: 'recovered\n$sdoc\n\noriginal\n$sxml');
-        final type = p!.getAttribute('type');
-        expect(p.getAttribute('type'), type);
-        final value = x.getAttribute('value');
-        // TODO(sign): Respect all types.
-        if (!['color'].contains(type) && value != null) {
-          expect(p.getAttribute('value'), value, reason: type);
+        expect(
+          newX,
+          isNotNull,
+          reason: 'recovered\n$sNewDoc\n\noriginal\n$sOldDoc',
+        );
+
+        // TODO(sign): Respect a multiline string type.
+        if (oldX.getAttribute('name') != 'map_multiline_string') {
+          final type = oldX.getAttribute('type');
+          expect(newX!.getAttribute('type'), type, reason: oldX.toString());
+
+          // TODO(sign): Respect all types.
+          final value = oldX.getAttribute('value');
+          if (!['color'].contains(type)) {
+            expect(newX.getAttribute('value'), value, reason: type);
+          }
         }
       }
     });

@@ -40,9 +40,11 @@ class TmxConverter extends Converter<XmlElement> {
     V? value, {
     V? defaults,
   }) {
-    final v = value ?? defaults;
-    if (_notEmpty(v)) {
-      result.setAttribute(name, v.toString());
+    if (value != defaults) {
+      final v = value ?? defaults;
+      if (_notEmpty(v)) {
+        result.setAttribute(name, v.toString());
+      }
     }
   }
 }
@@ -130,7 +132,11 @@ abstract class Converter<T> {
     double? value, {
     double? defaults,
   }) =>
-      setValueOrNothing(name, value, defaults: defaults);
+      setStringOrNothing(
+        name,
+        value?.toStringWithouTrailingZeros,
+        defaults: defaults?.toStringWithouTrailingZeros,
+      );
 
   void setFileEncodingOrNothing(
     String name,
