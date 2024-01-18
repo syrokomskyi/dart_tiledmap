@@ -336,7 +336,7 @@ class TiledMap {
     c.setTileMapTypeOrNothing('type', type);
     c.setStringOrNothing('version', version);
 
-    {
+    if (properties.isNotEmpty) {
       final converter = c.constructConverter('properties');
       c.setChildren('', properties.convert(converter).result);
     }
