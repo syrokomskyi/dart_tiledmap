@@ -2,6 +2,13 @@ name: dart_tiledmap
 description: A pure Dart TiledMap library. Parse your TMX files into useful representations.
 homepage: https://github.com/signmotion/dart_tiledmap.git
 
+topics:
+  - map
+  - tiledmap
+  - export
+  - rpg
+  - games
+
 # Format:
 #   version: major.minor.patch
 # You can calculate the number version code by this formula:
