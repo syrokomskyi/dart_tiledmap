@@ -23,11 +23,12 @@ class Property<T> {
     required this.value,
   });
 
-  Converter<T> convert<T>(Converter<T> c) {
+  Converter<T2> convert<T2>(Converter<T2> c) {
     c.setStringOrNothing('name', name);
 
     // TODO(sign): Respect a [Color] value.
-    // TODO(sign): Respect a [MultiString] value. Introduce [MultistringProperty].
+    // TODO(sign): Respect a [MultiString] value.
+    // Introduce [MultistringProperty].
     c.setStringOrNothing('value', value.toString());
 
     if (type != PropertyType.string) {

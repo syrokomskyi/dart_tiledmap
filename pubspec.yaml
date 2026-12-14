@@ -24,7 +24,7 @@ dependencies:
   collection: ^1.16.0
   meta: ^1.7.0
   pure_dart_ui: ^0.1.0
-  xml: ^6.1.0
+  xml: '>=6.1.0 <8.0.0'
 
 dev_dependencies:
   dartdoc: ^8.0.3
