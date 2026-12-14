@@ -112,7 +112,7 @@ abstract class Converter<T> {
         compressed = const ZLibEncoder().encode(data, level: level);
         break;
       case Compression.gzip:
-        compressed = GZipEncoder().encode(data, level: level)!;
+        compressed = const GZipEncoder().encode(data, level: level);
         break;
       case Compression.zstd:
         throw UnsupportedError('zstd is an unsupported compression.');
