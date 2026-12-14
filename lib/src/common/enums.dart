@@ -1,4 +1,4 @@
-part of dart_tiledmap;
+part of '../../dart_tiledmap.dart';
 
 enum MapOrientation { orthogonal, isometric, staggered, hexagonal }
 

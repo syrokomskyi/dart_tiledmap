@@ -1,4 +1,4 @@
-part of dart_tiledmap;
+part of '../dart_tiledmap.dart';
 
 /// abstract class to be implemented for an external tileset data provider.
 abstract class TsxProvider {

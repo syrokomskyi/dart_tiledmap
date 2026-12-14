@@ -1,4 +1,4 @@
-part of dart_tiledmap;
+part of '../dart_tiledmap.dart';
 
 class TileMapConverter {
   static Map<String, dynamic> convertToJson(TiledMap map) {

@@ -1,4 +1,4 @@
-part of dart_tiledmap;
+part of '../dart_tiledmap.dart';
 
 class ParsingException implements Exception {
   final String name;

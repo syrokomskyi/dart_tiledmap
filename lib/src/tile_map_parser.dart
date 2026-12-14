@@ -1,4 +1,4 @@
-part of dart_tiledmap;
+part of '../dart_tiledmap.dart';
 
 class TileMapParser {
   static TiledMap parseJson(String json) {

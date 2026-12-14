@@ -1,4 +1,4 @@
-part of dart_tiledmap;
+part of '../dart_tiledmap.dart';
 
 class TmxConverter extends Converter<XmlElement> {
   TmxConverter([super.result]);
@@ -110,15 +110,12 @@ abstract class Converter<T> {
     switch (compression) {
       case Compression.zlib:
         compressed = const ZLibEncoder().encode(data, level: level);
-        break;
       case Compression.gzip:
         compressed = const GZipEncoder().encode(data, level: level);
-        break;
       case Compression.zstd:
         throw UnsupportedError('zstd is an unsupported compression.');
       default:
         compressed = data;
-        break;
     }
 
     final encoded = base64.encode(compressed);

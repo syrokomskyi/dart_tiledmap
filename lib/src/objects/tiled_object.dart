@@ -1,9 +1,9 @@
-part of dart_tiledmap;
+part of '../../dart_tiledmap.dart';
 
 /// Below is Tiled's documentation about how this structure is represented
 /// on XML files:
 ///
-/// <object>
+/// `<object>`
 ///
 /// * id: Unique ID of the object. Each object that is placed on a map gets a
 ///   unique id. Even if an object was deleted, no object gets the same ID.
@@ -41,8 +41,8 @@ part of dart_tiledmap;
 /// the specified template, properties saved with the object will have higher
 /// priority, i.e. they will override the template properties.
 ///
-/// Can contain at most one: <properties>, <ellipse> (since 0.9),
-/// <point> (since 1.1), <polygon>, <polyline>, <text> (since 1.0)
+/// Can contain at most one: `<properties>`, `<ellipse>` (since 0.9),
+/// `<point>` (since 1.1), `<polygon>`, `<polyline>`, `<text>` (since 1.0)
 class TiledObject {
   int id;
   String name;

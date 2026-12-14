@@ -1,4 +1,4 @@
-part of dart_tiledmap;
+part of '../dart_tiledmap.dart';
 
 extension NumStringExt on double {
   String get toStringWithouTrailingZeros =>
