@@ -129,7 +129,7 @@ class Tileset {
     }
 
     // TODO(sign): c.setSingleChildOrNothingAs('grid', Grid.convert);
-    // TODO(sign):
+    // TODO(sign): convert 'tileoffset' with
     // c.setSingleChildOrNothingAs('tileoffset', TileOffset.convert);
     // TODO(sign): c.setProperties();
     // TODO(sign): c.setChildrenAs('terrains', Terrain.convert);
