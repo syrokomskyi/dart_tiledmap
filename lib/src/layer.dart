@@ -211,7 +211,10 @@ abstract class Layer {
             parser.getString('color', defaults: ObjectGroup.defaultColorHex);
         final color =
             parser.getColor('color', defaults: ObjectGroup.defaultColor);
-        final objects = parser.getChildrenAs('object', TiledObject.parse);
+        final objects = parser.formatSpecificParsing(
+          (json) => json.getChildrenAs('objects', TiledObject.parse),
+          (xml) => xml.getChildrenAs('object', TiledObject.parse),
+        );
         layer = ObjectGroup(
           id: id,
           name: name,
@@ -237,7 +240,10 @@ abstract class Layer {
       case LayerType.imageLayer:
         final transparentColorHex = parser.getStringOrNull('transparentcolor');
         final transparentColor = parser.getColorOrNull('transparentcolor');
-        final image = parser.getSingleChildAs('image', TiledImage.parse);
+        final image = parseTiledImage(parser);
+        if (image == null) {
+          throw ParsingException('image', null, 'Required child missing');
+        }
         final repeatX = parser.getBool('repeatx', defaults: false);
         final repeatY = parser.getBool('repeaty', defaults: false);
         layer = ImageLayer(
@@ -442,8 +448,16 @@ class TileLayer extends Layer {
   Converter<T> _convertData<T>(Converter<T> c) {
     c.setFileEncodingOrNothing('encoding', encoding);
     c.setCompressionOrNothing('compression', compression);
-    // TODO(sign): chunks
-    c.setDataOrNothing('', data ?? [], encoding, compression);
+    if (chunks != null && chunks!.isNotEmpty) {
+      c.setChildrenAs(
+        'chunk',
+        chunks!,
+        (converter, chunk) =>
+            chunk.convert(converter, encoding, compression).result,
+      );
+    } else {
+      c.setDataOrNothing('', data ?? [], encoding, compression);
+    }
 
     return c;
   }
@@ -462,7 +476,7 @@ class TileLayer extends Layer {
 
 class ObjectGroup extends Layer {
   static const defaultColor = Color.fromARGB(255, 160, 160, 164);
-  static const defaultColorHex = '%a0a0a4';
+  static const defaultColorHex = '#a0a0a4';
 
   /// topdown (default) or index (indexOrder).
   DrawOrder drawOrder;
@@ -613,7 +627,7 @@ class Group extends Layer {
     super.visible,
     super.properties,
   }) : super(
-          type: LayerType.imageLayer,
+          type: LayerType.group,
         );
 
   @override
@@ -621,6 +635,22 @@ class Group extends Layer {
   Converter<T> convert<T>(Converter<T> c) {
     super.convert(c);
 
-    throw UnimplementedError();
+    for (final layer in layers) {
+      final name = switch (layer) {
+        (Group _) => 'group',
+        (ImageLayer _) => 'imagelayer',
+        (ObjectGroup _) => 'objectgroup',
+        (TileLayer _) => 'layer',
+        (_) =>
+          throw UnsupportedError('Layer `${layer.runtimeType}` unsupported.'),
+      };
+      c.setChildrenAs(
+        name,
+        [layer],
+        (converter, layer) => layer.convert(converter).result,
+      );
+    }
+
+    return c;
   }
 }

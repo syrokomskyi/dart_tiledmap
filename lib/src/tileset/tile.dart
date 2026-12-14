@@ -60,13 +60,21 @@ class Tile {
               parser.getStringOrNull('class') ?? parser.getStringOrNull('type'),
 
           probability: parser.getDouble('probability', defaults: 0),
-          terrain: parser
-                  .getStringOrNull('terrain')
-                  ?.split(',')
-                  .map((str) => str.isEmpty ? null : int.parse(str))
-                  .toList() ??
-              [],
-          image: parser.getSingleChildOrNullAs('image', TiledImage.parse),
+          terrain: parser.formatSpecificParsing(
+            (json) =>
+                (json.json['terrain'] as List<dynamic>?)
+                    ?.map((value) => value == -1 ? null : value as int?)
+                    .toList() ??
+                [],
+            (xml) =>
+                xml
+                    .getStringOrNull('terrain')
+                    ?.split(',')
+                    .map((str) => str.isEmpty ? null : int.parse(str))
+                    .toList() ??
+                [],
+          ),
+          image: parseTiledImage(parser),
           imageRect: Rect.fromLTWH(
             parser.getDoubleOrNull('x') ?? 0,
             parser.getDoubleOrNull('y') ?? 0,

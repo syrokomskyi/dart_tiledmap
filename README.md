@@ -9,7 +9,7 @@ I created this package for projects where **pure Dart** is required.
 
 ## Install from Dart Pub Repository
 
-To include the package as a depencency in your `pubspec.yaml`, run the following (or add it manually):
+To include the package as a dependency in your `pubspec.yaml`, run the following (or add it manually):
 
 ```sh
 dart pub add dart_tiledmap
@@ -25,10 +25,10 @@ import 'package:dart_tiledmap/dart_tiledmap.dart';
 
 ### Load TMX Files
 
-Load a TMX file into a string by any means, and then pass the string to TileMapParser.parseXml():
+Load a TMX file into a string by any means, and then pass the string to TileMapParser.parseTmx():
 
 ```dart
-final String tmxBody = File('path/to.tmx').readAsStringSync();;
+final String tmxBody = File('path/to.tmx').readAsStringSync();
 final TiledMap mapTmx = TileMapParser.parseTmx(tmxBody);
 ```
 
@@ -48,7 +48,7 @@ class CustomTsxProvider extends TsxProvider {
 And use it in the parseTmx method:
 
 ```dart
-final String tmxBody = File('path/to.tmx').readAsStringSync();;
+final String tmxBody = File('path/to.tmx').readAsStringSync();
 final TiledMap mapTmx = TileMapParser.parseTmx(tmxBody, tsx: CustomTsxProvider());
 ```
 

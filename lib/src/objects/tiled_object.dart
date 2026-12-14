@@ -125,13 +125,38 @@ class TiledObject {
       );
     }
 
-    // TODO(sign): ellipse
-    // TODO(sign): point
+    if (ellipse) {
+      c.setChildrenAs('ellipse', [true], (converter, _) => converter.result);
+    }
+    if (point) {
+      c.setChildrenAs('point', [true], (converter, _) => converter.result);
+    }
+    if (properties.isNotEmpty) {
+      final converter = c.constructConverter('properties');
+      c.setChildren('', properties.convert(converter).result);
+    }
+    if (polygon.isNotEmpty) {
+      c.setChildrenAs(
+        'polygon',
+        [polygon],
+        (converter, points) {
+          converter.setStringOrNothing('points', _pointsToString(points));
+          return converter.result;
+        },
+      );
+    }
+    if (polyline.isNotEmpty) {
+      c.setChildrenAs(
+        'polyline',
+        [polyline],
+        (converter, points) {
+          converter.setStringOrNothing('points', _pointsToString(points));
+          return converter.result;
+        },
+      );
+    }
+
     // TODO(sign): template
-    // TODO(sign): properties
-    // TODO(sign): polygon
-    // TODO(sign): polyline
-    // TODO(sign): rectangle
 
     return c;
   }
@@ -156,11 +181,11 @@ class TiledObject {
     );
 
     final ellipse = parser.formatSpecificParsing(
-      (json) => json.getBool('ellipse'),
+      (json) => json.getBool('ellipse', defaults: false),
       (xml) => xml.getChildren('ellipse').isNotEmpty,
     );
     final point = parser.formatSpecificParsing(
-      (json) => json.getBool('point'),
+      (json) => json.getBool('point', defaults: false),
       (xml) => xml.getChildren('point').isNotEmpty,
     );
     final text = parser.getSingleChildOrNullAs('text', Text.parse);
@@ -211,4 +236,14 @@ class TiledObject {
       },
     );
   }
+}
+
+String _pointsToString(List<Point> points) {
+  return points.map(
+    (point) {
+      final x = point.x.toStringWithouTrailingZeros;
+      final y = point.y.toStringWithouTrailingZeros;
+      return '$x,$y';
+    },
+  ).join(' ');
 }

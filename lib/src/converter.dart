@@ -101,21 +101,33 @@ abstract class Converter<T> {
       return;
     }
 
-    if (encoding != FileEncoding.base64) {
-      // TODO(sign): Support other file encoding. See [parseLayerData].
-      throw UnsupportedError('Support only base64 encoding.');
+    if (encoding == FileEncoding.csv) {
+      if (compression != null) {
+        throw UnsupportedError('CSV data cannot be compressed.');
+      }
+      setStringDataOrNothing(name, data.join(','));
+      return;
+    }
+
+    final bytes = <int>[];
+    for (final value in data) {
+      bytes
+        ..add(value & 0xFF)
+        ..add((value >> 8) & 0xFF)
+        ..add((value >> 16) & 0xFF)
+        ..add((value >> 24) & 0xFF);
     }
 
     late final List<int> compressed;
     switch (compression) {
       case Compression.zlib:
-        compressed = const ZLibEncoder().encode(data, level: level);
+        compressed = const ZLibEncoder().encode(bytes, level: level);
       case Compression.gzip:
-        compressed = const GZipEncoder().encode(data, level: level);
+        compressed = const GZipEncoder().encode(bytes, level: level);
       case Compression.zstd:
         throw UnsupportedError('zstd is an unsupported compression.');
       default:
-        compressed = data;
+        compressed = bytes;
     }
 
     final encoded = base64.encode(compressed);

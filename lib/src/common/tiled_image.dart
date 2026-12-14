@@ -65,3 +65,24 @@ class TiledImage {
   @override
   int get hashCode => source.hashCode;
 }
+
+TiledImage? parseTiledImage(Parser parser) {
+  return parser.formatSpecificParsing(
+    (json) {
+      final image = json.json['image'];
+      if (image == null) {
+        return null;
+      }
+      if (image is Map<String, dynamic>) {
+        return TiledImage.parse(JsonParser(image));
+      }
+
+      return TiledImage(
+        source: image.toString(),
+        width: json.getIntOrNull('imagewidth'),
+        height: json.getIntOrNull('imageheight'),
+      );
+    },
+    (xml) => xml.getSingleChildOrNullAs('image', TiledImage.parse),
+  );
+}

@@ -42,6 +42,20 @@ class Chunk {
     required this.width,
   }) : tileData = Gid.generate(data, width, height);
 
+  Converter<T> convert<T>(
+    Converter<T> converter,
+    FileEncoding encoding,
+    Compression? compression,
+  ) {
+    converter
+      ..setIntOrNothing('x', x)
+      ..setIntOrNothing('y', y)
+      ..setIntOrNothing('width', width)
+      ..setIntOrNothing('height', height)
+      ..setDataOrNothing('', data, encoding, compression);
+    return converter;
+  }
+
   factory Chunk.parse(
     Parser parser,
     FileEncoding encoding,

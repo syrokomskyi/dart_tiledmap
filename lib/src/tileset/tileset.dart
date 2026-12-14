@@ -162,7 +162,7 @@ class Tileset {
     final type = parser.getTilesetType('type', defaults: TilesetType.tileset);
     final version = parser.getString('version', defaults: '1.0');
 
-    final image = parser.getSingleChildOrNullAs('image', TiledImage.parse);
+    final image = parseTiledImage(parser);
     final grid = parser.getSingleChildOrNullAs('grid', Grid.parse);
     final tileOffset =
         parser.getSingleChildOrNullAs('tileoffset', TileOffset.parse);

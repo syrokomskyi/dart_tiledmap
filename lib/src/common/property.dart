@@ -26,10 +26,13 @@ class Property<T> {
   Converter<T2> convert<T2>(Converter<T2> c) {
     c.setStringOrNothing('name', name);
 
-    // TODO(sign): Respect a [Color] value.
-    // TODO(sign): Respect a [MultiString] value.
-    // Introduce [MultistringProperty].
-    c.setStringOrNothing('value', value.toString());
+    if (this is ColorProperty) {
+      c.setStringOrNothing('value', (this as ColorProperty).hexValue);
+    } else if (value is String && (value as String).contains('\n')) {
+      c.setInnerTextOrNothing(value.toString());
+    } else {
+      c.setStringOrNothing('value', value.toString());
+    }
 
     if (type != PropertyType.string) {
       c.setStringOrNothing('type', type.name);

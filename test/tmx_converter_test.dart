@@ -121,16 +121,13 @@ void main() {
           reason: 'recovered\n$sNewDoc\n\noriginal\n$sOldDoc',
         );
 
-        // TODO(sign): Respect a multiline string type.
-        if (oldX.getAttribute('name') != 'map_multiline_string') {
-          final type = oldX.getAttribute('type');
-          expect(newX!.getAttribute('type'), type, reason: oldX.toString());
+        final type = oldX.getAttribute('type');
+        expect(newX!.getAttribute('type'), type, reason: oldX.toString());
 
-          // TODO(sign): Respect all types.
-          final value = oldX.getAttribute('value');
-          if (!['color'].contains(type)) {
-            expect(newX.getAttribute('value'), value, reason: type);
-          }
+        final value = oldX.getAttribute('value');
+        expect(newX.getAttribute('value'), value, reason: type);
+        if (oldX.getAttribute('name') == 'map_multiline_string') {
+          expect(newX.innerText, oldX.innerText);
         }
       }
     });
