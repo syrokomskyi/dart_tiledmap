@@ -4,6 +4,22 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.1
+
+### Added
+
+- Added a self-contained runnable `example/main.dart` that parses an embedded TMX document.
+
+### Changed
+
+- Rebuilt the README and supporting documentation through `dart_flutter_fresher` according to the Warpgogol documentation standard, including a real API fingerprint, deterministic quick start, capability map, external-tileset contract, verification boundary, and package-specific agent prompts.
+- Corrected the pubspec description so it reflects both TMX and JSON parsing without overclaiming rendering behavior.
+- Added the generated Dart CI workflow with a tracked-file formatting gate.
+
+### Fixed
+
+- Preserved the upstream Blue Fire copyright notice while projecting the license through Fresher.
+
 ## 1.1.0
 
 ### Changed
