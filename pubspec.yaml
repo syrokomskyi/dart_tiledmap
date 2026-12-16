@@ -1,6 +1,6 @@
 name: dart_tiledmap
 description: A pure Dart TiledMap library. Parse your TMX files into useful representations.
-homepage: https://github.com/syrokomskyi/dart_tiledmap.git
+repository: https://github.com/syrokomskyi/dart_tiledmap
 
 topics:
   - map
@@ -23,7 +23,7 @@ dependencies:
   archive: ^4.7.1
   collection: ^1.16.0
   meta: ^1.7.0
-  pure_dart_ui: ">=0.1.0 <2.0.0"
+  pure_dart_ui: ^1.0.0
   xml: '>=6.1.0 <8.0.0'
 
 dev_dependencies:

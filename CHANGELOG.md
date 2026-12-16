@@ -13,7 +13,7 @@ All notable changes to this project are documented here. Entries are grouped by 
 ### Changed
 
 - Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
-- Widened the `pure_dart_ui` constraint to accept both the previously published 0.x line and the 1.x stabilization line.
+- Narrowed the `pure_dart_ui` constraint to the 1.x stabilization line for publication because the dependency API is re-exported.
 
 ### Fixed
 
