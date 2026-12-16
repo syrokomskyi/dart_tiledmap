@@ -43,10 +43,11 @@ void main() {
   });
 
   test('infinite layer chunks survive TMX serialization', () {
-    final source =
-        File('./test/fixtures/complexmap_infinite.tmx').readAsStringSync();
-    final inputCount =
-        XmlDocument.parse(source).findAllElements('chunk').length;
+    final source = File('./test/fixtures/complexmap_infinite.tmx')
+        .readAsStringSync();
+    final inputCount = XmlDocument.parse(source)
+        .findAllElements('chunk')
+        .length;
     final map = TileMapParser.parseTmx(source);
 
     final document = TileMapConverter.convertToTmx(map);
@@ -58,8 +59,10 @@ void main() {
       document.toXmlString(pretty: true),
     );
     final inputChunks = map.layers.whereType<TileLayer>().first.chunks!;
-    final outputChunks =
-        roundTripped.layers.whereType<TileLayer>().first.chunks!;
+    final outputChunks = roundTripped.layers
+        .whereType<TileLayer>()
+        .first
+        .chunks!;
     expect(outputChunks.first.data, inputChunks.first.data);
   });
 

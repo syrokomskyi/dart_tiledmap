@@ -167,13 +167,16 @@ abstract class Layer {
           (json) => null, // data is just a string or list of int on JSON
           (xml) => xml.getSingleChildOrNull('data'),
         );
-        final compression = parser.getCompressionOrNull('compression') ??
+        final compression =
+            parser.getCompressionOrNull('compression') ??
             dataNode?.getCompressionOrNull('compression');
-        final encoding = parser.getFileEncodingOrNull('encoding') ??
+        final encoding =
+            parser.getFileEncodingOrNull('encoding') ??
             dataNode?.getFileEncodingOrNull('encoding') ??
             FileEncoding.csv;
         Chunk parseChunk(Parser e) => Chunk.parse(e, encoding, compression);
-        final chunks = parser.getChildrenAs('chunks', parseChunk) +
+        final chunks =
+            parser.getChildrenAs('chunks', parseChunk) +
             (dataNode?.getChildrenAs('chunk', parseChunk) ?? []);
         final data = dataNode != null
             ? parseLayerData(dataNode, encoding, compression)
@@ -207,10 +210,14 @@ abstract class Layer {
           'draworder',
           defaults: DrawOrder.topDown,
         );
-        final colorHex =
-            parser.getString('color', defaults: ObjectGroup.defaultColorHex);
-        final color =
-            parser.getColor('color', defaults: ObjectGroup.defaultColor);
+        final colorHex = parser.getString(
+          'color',
+          defaults: ObjectGroup.defaultColorHex,
+        );
+        final color = parser.getColor(
+          'color',
+          defaults: ObjectGroup.defaultColor,
+        );
         final objects = parser.formatSpecificParsing(
           (json) => json.getChildrenAs('objects', TiledObject.parse),
           (xml) => xml.getChildrenAs('object', TiledObject.parse),
@@ -425,10 +432,10 @@ class TileLayer extends Layer {
     this.encoding = FileEncoding.csv,
     this.chunks,
     this.data,
-  })  : tileData = maybeGenerate(data, width, height),
-        super(
-          type: LayerType.tileLayer,
-        );
+  }) : tileData = maybeGenerate(data, width, height),
+       super(
+         type: LayerType.tileLayer,
+       );
 
   @override
   @mustCallSuper
@@ -517,8 +524,8 @@ class ObjectGroup extends Layer {
     this.colorHex = defaultColorHex,
     this.color = defaultColor,
   }) : super(
-          type: LayerType.objectGroup,
-        );
+         type: LayerType.objectGroup,
+       );
 
   @override
   @mustCallSuper
@@ -584,8 +591,8 @@ class ImageLayer extends Layer {
     this.transparentColorHex,
     this.transparentColor,
   }) : super(
-          type: LayerType.imageLayer,
-        );
+         type: LayerType.imageLayer,
+       );
 
   @override
   @mustCallSuper
@@ -627,8 +634,8 @@ class Group extends Layer {
     super.visible,
     super.properties,
   }) : super(
-          type: LayerType.group,
-        );
+         type: LayerType.group,
+       );
 
   @override
   @mustCallSuper
@@ -641,8 +648,9 @@ class Group extends Layer {
         (ImageLayer _) => 'imagelayer',
         (ObjectGroup _) => 'objectgroup',
         (TileLayer _) => 'layer',
-        (_) =>
-          throw UnsupportedError('Layer `${layer.runtimeType}` unsupported.'),
+        (_) => throw UnsupportedError(
+          'Layer `${layer.runtimeType}` unsupported.',
+        ),
       };
       c.setChildrenAs(
         name,

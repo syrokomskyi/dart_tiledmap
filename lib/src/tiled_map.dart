@@ -133,9 +133,7 @@ class TiledMap {
     String contents,
     Future<TsxProvider> Function(String key) tsxProviderFunction,
   ) async {
-    final tsxSourcePaths = XmlDocument.parse(contents)
-        .rootElement
-        .children
+    final tsxSourcePaths = XmlDocument.parse(contents).rootElement.children
         .whereType<XmlElement>()
         .where((element) => element.name.local == 'tileset')
         .map((e) => e.getAttribute('source'));
@@ -245,8 +243,10 @@ class TiledMap {
           .map(tilesetByTileGId)
           .toSet() // The different gid can be in the same tileset
           .expand(
-            (tileset) =>
-                [tileset.image, ...tileset.tiles.map((tile) => tile.image)],
+            (tileset) => [
+              tileset.image,
+              ...tileset.tiles.map((tile) => tile.image),
+            ],
           )
           .nonNulls
           .toList();
@@ -356,8 +356,9 @@ class TiledMap {
         (ImageLayer _) => 'imagelayer',
         (ObjectGroup _) => 'objectgroup',
         (TileLayer _) => 'layer',
-        (_) =>
-          throw UnsupportedError('Layer `${layer.runtimeType}` unsupported.'),
+        (_) => throw UnsupportedError(
+          'Layer `${layer.runtimeType}` unsupported.',
+        ),
       };
       c.setChildrenAs(
         name,

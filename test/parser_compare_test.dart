@@ -37,8 +37,8 @@ void main() {
     return File('./test/fixtures/testbase64only.json')
         .readAsString()
         .then((xml) {
-      map4 = TileMapParser.parseJson(xml);
-    });
+          map4 = TileMapParser.parseJson(xml);
+        });
   });
 
   late TiledMap tileMapCsv;

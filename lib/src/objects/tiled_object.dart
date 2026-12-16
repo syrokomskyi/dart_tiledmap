@@ -239,11 +239,13 @@ class TiledObject {
 }
 
 String _pointsToString(List<Point> points) {
-  return points.map(
-    (point) {
-      final x = point.x.toStringWithouTrailingZeros;
-      final y = point.y.toStringWithouTrailingZeros;
-      return '$x,$y';
-    },
-  ).join(' ');
+  return points
+      .map(
+        (point) {
+          final x = point.x.toStringWithouTrailingZeros;
+          final y = point.y.toStringWithouTrailingZeros;
+          return '$x,$y';
+        },
+      )
+      .join(' ');
 }

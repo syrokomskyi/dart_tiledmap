@@ -82,12 +82,11 @@ abstract class Converter<T> {
     // ignore: avoid_positional_boolean_parameters
     bool? value, {
     bool? defaults,
-  }) =>
-      setValueOrNothing(
-        name,
-        (value ?? defaults ?? false) ? 1 : 0,
-        defaults: (defaults ?? false) ? 1 : 0,
-      );
+  }) => setValueOrNothing(
+    name,
+    (value ?? defaults ?? false) ? 1 : 0,
+    defaults: (defaults ?? false) ? 1 : 0,
+  );
 
   /// Fill data a last added element.
   void setDataOrNothing(
@@ -142,96 +141,83 @@ abstract class Converter<T> {
     String name,
     Compression? value, {
     Compression? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setDoubleOrNothing(
     String name,
     double? value, {
     double? defaults,
-  }) =>
-      setStringOrNothing(
-        name,
-        value?.toStringWithouTrailingZeros,
-        defaults: defaults?.toStringWithouTrailingZeros,
-      );
+  }) => setStringOrNothing(
+    name,
+    value?.toStringWithouTrailingZeros,
+    defaults: defaults?.toStringWithouTrailingZeros,
+  );
 
   void setFileEncodingOrNothing(
     String name,
     FileEncoding? value, {
     FileEncoding? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setHAlignOrNothing(
     String name,
     HAlign? value, {
     HAlign? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setIntOrNothing(
     String name,
     int? value, {
     int? defaults,
-  }) =>
-      setValueOrNothing(name, value, defaults: defaults);
+  }) => setValueOrNothing(name, value, defaults: defaults);
 
   void setMapOrientationOrNothing(
     String name,
     MapOrientation? value, {
     MapOrientation? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setRenderOrderOrNothing(
     String name,
     RenderOrder? value, {
     RenderOrder? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setStaggerAxisOrNothing(
     String name,
     StaggerAxis? value, {
     StaggerAxis? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setStaggerIndexOrNothing(
     String name,
     StaggerIndex? value, {
     StaggerIndex? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setStringOrNothing(
     String name,
     String? value, {
     String? defaults,
-  }) =>
-      setValueOrNothing(name, value, defaults: defaults);
+  }) => setValueOrNothing(name, value, defaults: defaults);
 
   void setTileMapTypeOrNothing(
     String name,
     TileMapType? value, {
     TileMapType? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setTilesetTypeOrNothing(
     String name,
     TilesetType? value, {
     TilesetType? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setVAlignOrNothing(
     String name,
     VAlign? value, {
     VAlign? defaults,
-  }) =>
-      setValueOrNothing(name, value?.name, defaults: defaults?.name);
+  }) => setValueOrNothing(name, value?.name, defaults: defaults?.name);
 
   void setValueOrNothing<V>(
     String name,
