@@ -2,7 +2,7 @@
 
 A pure Dart [TiledMap](https://mapeditor.org) parser.
 
-Thanks to [tiled](https://pub.dev/packages/tiled): 99% of the code is theirs.
+Thanks to [tiled](https://pub.dev/packages/tiled): 99% of the original code is theirs. The upstream Blue Fire copyright is preserved in [`LICENSE`](LICENSE), as required by the MIT license.
 This package does the same things, but is completely independent of Flutter.
 
 I created this package for projects where **pure Dart** is required.

@@ -22,6 +22,7 @@ All notable changes to this project are documented here. Entries are grouped by 
 - Fixed object shape and property serialization.
 - Fixed canonical text attributes and CSV data serialization.
 - Corrected repository metadata.
+- Preserved the upstream Blue Fire copyright notice for the derived Tiled codebase in the distributed license.
 
 ## 0.12.0
 
