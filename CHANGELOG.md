@@ -1,18 +1,40 @@
 # Changelog
 
-All notable changes to the project `DartTiledmap` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
 
-- Fixed Tiled JSON tileset/object/image parsing, group layer typing and recursive serialization, object shape/property serialization, canonical text attributes, CSV data serialization, and repository metadata.
+## 1.0.0
+
+### Breaking
+
 - Removed the unsupported `TileMapConverter.convertToJson` placeholder instead of exposing a permanently throwing API.
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Widened the `pure_dart_ui` constraint to accept both the previously published 0.x line and the 1.x stabilization line.
+
+### Fixed
+
+- Fixed Tiled JSON tileset, object, and image parsing.
+- Fixed group layer typing and recursive serialization.
+- Fixed object shape and property serialization.
+- Fixed canonical text attributes and CSV data serialization.
+- Corrected repository metadata.
 
 ## 0.12.0
 
-- Fixed type parameter shadowing, wrapped long lines and widened the xml constraint.
-- Modernized for the stricter lint set: part-of URIs, backticked xml tags in doc comments, wrapped long lines; refreshed the resolution so the test runner works on modern Dart.
+### Changed
+
+- Modernized the package for the stricter lint set and refreshed the dependency resolution for modern Dart.
+
+### Fixed
+
+- Fixed type parameter shadowing, part-of URIs, doc-comment references, long lines, and widened the XML constraint.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
