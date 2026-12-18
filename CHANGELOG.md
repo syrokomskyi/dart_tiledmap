@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.2.0
+
 ### Added
 
 - Added zstd decompression and serialization support for base64-encoded Tiled tile-layer data through the `archive` codec.
