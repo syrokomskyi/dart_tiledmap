@@ -285,10 +285,10 @@ packages:
     dependency: "direct main"
     description:
       name: pure_dart_ui
-      sha256: "03de4c03d49a9b2510113f7625f4759694146ee91560fc524837b02a85484c5b"
+      sha256: ee31d773d56da53ccc81fd548fc55f79e81d9218eaed6d0c33ee427388c5ef21
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.2"
+    version: "1.1.0"
   shelf:
     dependency: transitive
     description:
