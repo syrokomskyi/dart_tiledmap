@@ -127,8 +127,9 @@ class TiledMap {
 
   /// Takes a string [contents] and converts it to a [TiledMap] with the help of
   /// the [TsxProvider]s returned from the [tsxProviderFunction].
-  /// The [tsxProviderFunction] is most commonly your static [TsxProvider.parse]
-  /// implementation.
+  /// Dart VM applications can use `FileTsxProvider.parse` from
+  /// `package:dart_tiledmap/dart_tiledmap_io.dart`; other host applications
+  /// provide their own [TsxProvider] implementation.
   static Future<TiledMap> fromString(
     String contents,
     Future<TsxProvider> Function(String key) tsxProviderFunction,

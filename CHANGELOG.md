@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Added
+
+- Added zstd decompression and serialization support for base64-encoded Tiled tile-layer data through the `archive` codec.
+- Added the opt-in `dart_tiledmap_io.dart` entrypoint with `FileTsxProvider`, including explicit base-path resolution for VM applications loading external `.tsx` tilesets.
+
+### Changed
+
+- Replaced the bare `TsxProvider.parse` placeholder failure with a documented `UnsupportedError` that directs callers to the explicit file or application-owned provider contracts.
+
 ## 1.1.1
 
 ### Added

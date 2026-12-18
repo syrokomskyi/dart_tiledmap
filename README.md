@@ -1,7 +1,7 @@
 [warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/dart_tiledmap/master/images/warpgogol-mark.png) open engineering
 
-Parse Tiled TMX and JSON maps into typed pure-Dart objects: tile layers, object groups, image layers, tilesets, custom properties, and geometry primitives without depending on Flutter.
-External `.tsx` tilesets are not loaded from disk implicitly; provide a `TsxProvider` or use `TiledMap.fromString` with a provider function.
+Parse Tiled TMX and JSON maps into typed pure-Dart objects: tile layers, object groups, image layers, embedded or external tilesets, custom properties, compressed tile data, and geometry primitives without depending on Flutter.
+External `.tsx` tilesets are not loaded implicitly. Use `FileTsxProvider` from `dart_tiledmap_io.dart` on the Dart VM or provide an application-owned `TsxProvider` implementation.
 
 API fingerprint:
 
@@ -28,7 +28,7 @@ Copy a task into your coding agent.
 ```text
 Add the Dart package `dart_tiledmap` to this project.
 
-Inspect the installed package version and public API. Use `package:dart_tiledmap/dart_tiledmap.dart` to parse Tiled TMX or JSON content already available to the application instead of handwritten XML or JSON map parsing. Preserve existing behavior, keep file or asset I/O outside the parser, and implement `TsxProvider` explicitly when external tilesets are required. Add a minimal working example and relevant tests.
+Inspect the installed package version and public API. Use `package:dart_tiledmap/dart_tiledmap.dart` to parse Tiled TMX or JSON content already available to the application instead of handwritten XML or JSON map parsing. Preserve existing behavior, keep file or asset I/O explicit, and use `FileTsxProvider` from `dart_tiledmap_io.dart` on the Dart VM or implement `TsxProvider` when external tilesets are required. Add a minimal working example and relevant tests.
 
 Run static analysis and tests. Report the package version, changed files, and verification results.
 ```
@@ -38,7 +38,7 @@ Run static analysis and tests. Report the package version, changed files, and ve
 ```text
 Parse a small Tiled TMX map with `dart_tiledmap` in a Dart application and print an inventory of its layers, tilesets, and non-empty tile global ids.
 
-Use an embedded TMX fixture or a clearly declared fixture file. Inspect the installed package version and public API before changing code. Preserve existing behavior, handle malformed input deliberately, implement external tileset loading only if the fixture requires it, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+Use an embedded TMX fixture or a clearly declared fixture file. Inspect the installed package version and public API before changing code. Preserve existing behavior, handle malformed input deliberately, use `FileTsxProvider` or implement external tileset loading only if the fixture requires it, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
 ```
 
 ### Deterministic setup
@@ -93,6 +93,7 @@ The package parses Tiled map documents into a mutable object graph. Geometry and
 | `Property` / `CustomProperties` | classes | Typed custom properties parsed from Tiled map, layer, tileset, tile, and object nodes. |
 | `Gid` / `Flips` | classes | Global tile identifiers plus horizontal, vertical, and diagonal flip flags. |
 | `TsxProvider` | abstract class | Consumer-implemented source for external `.tsx` tileset data. |
+| `FileTsxProvider` | class in `dart_tiledmap_io.dart` | Optional Dart VM file-backed `TsxProvider` with explicit base-path resolution. |
 | `Parser` / `XmlParser` / `JsonParser` | parser adapters | Low-level format abstraction used by the object-model parsers. |
 
 The package does not render maps. It supplies the parsed representation that a renderer or game engine can consume.
@@ -132,7 +133,20 @@ final tile = map.tileByGid(1);
 
 ### External tilesets
 
-TMX files can reference external `.tsx` tilesets. The package deliberately does not decide how files are loaded. Implement `TsxProvider` or pass a provider function to `TiledMap.fromString`:
+TMX files can reference external `.tsx` tilesets. The core library deliberately does not decide how files or assets are loaded. On the Dart VM, opt into the file-backed adapter:
+
+```dart
+import 'package:dart_tiledmap/dart_tiledmap_io.dart';
+
+final map = await TiledMap.fromString(
+  tmxString,
+  (key) => FileTsxProvider.parse(key, basePath: 'assets/maps'),
+);
+```
+
+`basePath` resolves where the file is read from; the original Tiled `source` key is still used to match the provider to the map. Omit `basePath` when keys are already correct relative to the process working directory, or pass absolute paths.
+
+Flutter, web, test, and asset-driven applications can implement `TsxProvider` directly and pass any provider function to `TiledMap.fromString`:
 
 ```dart
 final map = await TiledMap.fromString(
@@ -141,19 +155,19 @@ final map = await TiledMap.fromString(
 );
 ```
 
-`loadTsxProviderFor` is application-owned: it may read assets, files, or bundled test fixtures depending on the host application.
+`loadTsxProviderFor` is application-owned: it may read assets, files, network resources, or bundled test fixtures depending on the host application.
 
 ## Contracts and limitations
 
-The package is pure Dart and does not import Flutter. Color, rectangle, size, and point types are re-exported from `pure_dart_ui`.
+The core package is pure Dart and does not import Flutter or `dart:io`. Color, rectangle, size, and point types are re-exported from `pure_dart_ui`. The optional `dart_tiledmap_io.dart` entrypoint is the file-system adapter for Dart VM applications.
 
-Parsing is synchronous for embedded tilesets. External tilesets require consumer-provided I/O through `TsxProvider`; the static `TsxProvider.parse` method is only a placeholder, not an implementation.
+Parsing is synchronous for embedded tilesets. External tilesets require explicit I/O through `TsxProvider`; the static `TsxProvider.parse` method is retained only for source compatibility and throws an `UnsupportedError` that points to the explicit provider options.
 
 The parser preserves Tiled data in mutable model objects rather than exposing an immutable canonical schema. Malformed required fields and malformed scalar values fail during parsing; unsupported consumer-specific normalization is outside the package scope.
 
-Tile-layer data supports CSV and base64 encodings; base64 data may be uncompressed, zlib-compressed, or gzip-compressed. Zstandard compression is explicitly unsupported.
+Tile-layer data supports CSV and base64 encodings; base64 data may be uncompressed, zlib-compressed, gzip-compressed, or zstd-compressed.
 
-Rendering, image decoding, asset bundling, and game-loop integration are deliberately out of scope.
+Rendering, image decoding, asset bundling beyond the explicit VM adapter, and game-loop integration are deliberately out of scope.
 
 ## Verification
 

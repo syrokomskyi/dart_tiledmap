@@ -13,8 +13,17 @@ abstract class TsxProvider {
   /// data for the exernal tileset.
   Parser? getCachedSource();
 
-  /// Parses a file returning a [TsxProvider].
+  /// Placeholder retained for source compatibility.
+  ///
+  /// The platform-neutral core library cannot perform file, asset, or network
+  /// I/O. Dart VM applications can use `FileTsxProvider.parse` from
+  /// `package:dart_tiledmap/dart_tiledmap_io.dart`; other applications should
+  /// implement [TsxProvider] for their asset system.
   static Future<TsxProvider> parse(String key) {
-    throw UnimplementedError();
+    throw UnsupportedError(
+      'The pure-Dart core cannot perform tileset I/O. Use FileTsxProvider '
+      'from package:dart_tiledmap/dart_tiledmap_io.dart or implement '
+      'TsxProvider for the host asset system.',
+    );
   }
 }

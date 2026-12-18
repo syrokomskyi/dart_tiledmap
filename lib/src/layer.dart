@@ -361,7 +361,7 @@ abstract class Layer {
       case Compression.gzip:
         decompressed = const GZipDecoder().decodeBytes(decodedString);
       case Compression.zstd:
-        throw UnsupportedError('zstd is an unsupported compression');
+        decompressed = ZstdDecoder().decodeBytes(decodedString);
       case null:
         decompressed = decodedString;
     }
